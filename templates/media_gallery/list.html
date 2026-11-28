@@ -63,19 +63,6 @@
 </section>
 
 <div class="max-w-wide mx-auto px-4 sm:px-6 py-10">
-  <!-- Media Filter Pills -->
-  <div class="mb-8 flex flex-wrap gap-2">
-    <a href="{% url 'media_gallery:list' %}" class="filter-pill {% if not selected_type and not selected_category %}active{% endif %}">
-      All Media
-    </a>
-    {% for t in media_types %}
-    <a href="{% url 'media_gallery:list' %}?type={{ t }}{% if selected_category %}&category={{ selected_category }}{% endif %}"
-       class="filter-pill {% if selected_type == t %}active{% endif %}">
-      {{ t|title }}
-    </a>
-    {% endfor %}
-  </div>
-
   <div class="flex items-center justify-between mb-6">
     <p class="text-xs font-mono text-tertiary uppercase tracking-wider">
       Showing {{ media_items|length }} of {{ total }} digital assets
