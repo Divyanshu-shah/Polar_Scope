@@ -138,15 +138,21 @@
           </div>
         </div>
 
-        <form method="POST" action="{% url 'accounts:profile' %}">
+        <form method="POST" action="{% url 'accounts:profile' %}" enctype="multipart/form-data">
           {% csrf_token %}
           <div class="admin-profile-form-layout">
             
             <!-- Avatar Column -->
             <div class="admin-profile-avatar-col">
               <!-- prettier-ignore -->
-              <div class="admin-profile-avatar-circle" id="profile-avatar-display">{{ avatar_initial|default:"A" }}</div>
-              <input type="file" id="avatar-file-input" accept="image/png, image/jpeg" class="hidden" style="display: none;" onchange="handleAvatarSelect(event)">
+              <div class="admin-profile-avatar-circle overflow-hidden relative" id="profile-avatar-display">
+                {% if avatar_url %}
+                <img src="{{ avatar_url }}" alt="Profile avatar" class="w-full h-full object-cover rounded-full">
+                {% else %}
+                {{ avatar_initial|default:"A" }}
+                {% endif %}
+              </div>
+              <input type="file" id="avatar-file-input" name="avatar" accept="image/png, image/jpeg, image/webp" class="hidden" style="display: none;" onchange="handleAvatarSelect(event)">
               <button type="button" class="admin-profile-avatar-btn" onclick="document.getElementById('avatar-file-input').click()">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>

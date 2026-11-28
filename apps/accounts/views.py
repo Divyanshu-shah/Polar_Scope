@@ -164,15 +164,40 @@ def profile_view(request):
     if request.method == 'POST':
         display_name = request.POST.get('display_name', '').strip()
         context['user']['display_name'] = display_name
+
+        avatar_file = request.FILES.get('avatar')
+        avatar_url = None
+
+        if avatar_file:
+            # Validate size (max 2MB)
+            if avatar_file.size > 2 * 1024 * 1024:
+                context['profile_errors']['avatar'] = 'Please choose an image under 2MB.'
+            else:
+                import os, secrets
+                allowed_ext = {'.jpg', '.jpeg', '.png', '.webp'}
+                _, ext = os.path.splitext(avatar_file.name)
+                if ext.lower() in allowed_ext:
+                    from django.conf import settings
+                    upload_dir = os.path.join(settings.MEDIA_ROOT, 'avatars')
+                    os.makedirs(upload_dir, exist_ok=True)
+                    safe_name = f"user_{str(user.get('_id', 'avatar'))[:8]}_{secrets.token_hex(4)}{ext.lower()}"
+                    file_path = os.path.join(upload_dir, safe_name)
+                    with open(file_path, 'wb+') as dest:
+                        for chunk in avatar_file.chunks():
+                            dest.write(chunk)
+                    avatar_url = f"{settings.MEDIA_URL}avatars/{safe_name}"
+
         if not display_name:
             context['profile_errors']['display_name'] = 'Display name is required.'
-        else:
+        elif not context['profile_errors']:
             try:
                 user_id = request.current_user.get('_id') if request.current_user else None
-                updated = UserRepository.update_by_id(
-                    user_id,
-                    {'display_name': display_name},
-                ) if user_id else False
+                update_fields = {'display_name': display_name}
+                if avatar_url:
+                    update_fields['avatar_url'] = avatar_url
+                    context['user']['avatar_url'] = avatar_url
+
+                updated = UserRepository.update_by_id(user_id, update_fields) if user_id else False
                 if updated or display_name == request.current_user.get('display_name'):
                     context['flash_messages'].append({
                         'type': 'success',
@@ -287,6 +312,7 @@ def profile_view(request):
 
     display_name = user.get('display_name') or user.get('username') or 'Admin'
     avatar_initial = display_name[0].upper() if display_name else 'A'
+    avatar_url = user.get('avatar_url')
     user_email = user.get('email') or 'admin@polarscope.org'
 
     context['is_admin'] = is_admin
@@ -309,6 +335,7 @@ def profile_view(request):
     context['ip_address'] = ip_address
     context['display_name'] = display_name
     context['avatar_initial'] = avatar_initial
+    context['avatar_url'] = avatar_url
     context['user_email'] = user_email
 
     return render(request, 'accounts/profile.html', context)

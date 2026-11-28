@@ -52,3 +52,39 @@ class AccountsViewsTest(SimpleTestCase):
         self.assertContains(response, 'Current Visit')
         self.assertContains(response, 'Active Session')
         self.assertTrue(mock_update.called)
+
+    @patch('apps.accounts.views.BookmarkRepository.user_bookmarks', return_value=[])
+    @patch('apps.accounts.views.UserRepository.update_by_id', return_value=True)
+    @patch('database.repositories.sessions.SessionRepository.get_session')
+    @patch('database.repositories.users.UserRepository.find_by_id')
+    def test_profile_avatar_upload(self, mock_find_user, mock_get_sess, mock_update, mock_bookmarks):
+        from django.core.files.uploadedfile import SimpleUploadedFile
+        mock_get_sess.return_value = {'user_id': 'user123', 'expires_at': None}
+        mock_find_user.return_value = {
+            '_id': 'user123',
+            'username': 'james',
+            'display_name': 'James',
+            'email': 'james123@gmail.com',
+            'role': 'user',
+        }
+        self.client.cookies['polar_session'] = 'mock-session-cookie'
+        # 1x1 transparent PNG file
+        png_data = b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x06\x00\x00\x00\x1f\x15c4\x00\x00\x00\rIDATx\x9cc`\x00\x00\x00\x02\x00\x01H\xaf\xa4q\x00\x00\x00\x00IEND\xaeB`\x82'
+        avatar_file = SimpleUploadedFile('my_avatar.png', png_data, content_type='image/png')
+        
+        response = self.client.post('/accounts/profile/', {
+            'display_name': 'James Vance',
+            'avatar': avatar_file,
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(mock_update.called)
+        # Find the call with update_fields containing avatar_url
+        avatar_update_call = None
+        for call in mock_update.call_args_list:
+            if 'avatar_url' in call[0][1]:
+                avatar_update_call = call
+                break
+        self.assertIsNotNone(avatar_update_call)
+        self.assertEqual(avatar_update_call[0][0], 'user123')
+        self.assertEqual(avatar_update_call[0][1]['display_name'], 'James Vance')
+        self.assertTrue(avatar_update_call[0][1]['avatar_url'].endswith('.png'))
