@@ -23,7 +23,7 @@
       <span class="text-heading">POLAR</span> <span style="color: #60A5FA;">SCOPE</span>
       {% endif %}
     </div>
-    <div class="mt-1 text-md font-semibold tracking-widest uppercase {% if brand_theme == 'light_text' or brand_theme == 'auth' %}text-sky-300{% else %}text-accent{% endif %}">
+    <div class="mt-1 text-md font-semibold tracking-widest uppercase" {% if brand_theme == 'light_text' or brand_theme == 'auth' %}style="color: #38bdf8 !important;"{% else %}class="text-accent"{% endif %}>
       Integrated Polar Science
     </div>
   </div>
