@@ -44,9 +44,20 @@ class UserRepository(BaseRepository):
         return cls.insert(doc)
 
     @classmethod
-    def authenticate(cls, email, password):
-        """Return user doc if credentials are valid, else None."""
-        user = cls.find_by_email(email)
+    def find_by_identifier(cls, identifier):
+        """Lookup user by either email or username (case-insensitive)."""
+        val = identifier.strip().lower()
+        if '@' in val:
+            return cls.find_by_email(val)
+        user = cls.find_by_username(val)
+        if not user:
+            user = cls.find_by_email(val)
+        return user
+
+    @classmethod
+    def authenticate(cls, identifier, password):
+        """Return user doc if credentials (email or username) are valid, else None."""
+        user = cls.find_by_identifier(identifier)
         if user and user.get('is_active') and cls.check_password(password, user['password_hash']):
             return user
         return None

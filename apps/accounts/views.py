@@ -23,22 +23,22 @@ def _add_flash(request, msg_type, text):
 
 
 def login_view(request):
-    context = {'active_nav': '', 'errors': {}}
+    next_url = request.GET.get('next') or request.POST.get('next') or '/'
+    context = {'active_nav': '', 'errors': {}, 'next': next_url}
 
     if request.method == 'POST':
-        email = request.POST.get('email', '').strip()
+        login_input = request.POST.get('email', '').strip()  # accepts email or username
         password = request.POST.get('password', '')
 
-        if not email:
-            context['errors']['email'] = 'Email is required.'
+        if not login_input:
+            context['errors']['email'] = 'Email or username is required.'
         if not password:
             context['errors']['password'] = 'Password is required.'
 
         if not context['errors']:
-            user = UserRepository.authenticate(email, password)
+            user = UserRepository.authenticate(login_input, password)
             if user:
                 session_key = SessionRepository.create_session(user['_id'])
-                next_url = request.GET.get('next', '/')
                 response = HttpResponseRedirect(next_url)
                 request._new_session_key = session_key
                 # Set cookie on response directly
@@ -53,15 +53,16 @@ def login_view(request):
                 )
                 return response
             else:
-                context['errors']['general'] = 'Invalid email or password.'
+                context['errors']['general'] = 'Invalid email/username or password.'
 
-        context['email'] = email
+        context['email'] = login_input
 
     return render(request, 'accounts/login.html', context)
 
 
 def register_view(request):
-    context = {'active_nav': '', 'errors': {}}
+    next_url = request.GET.get('next') or request.POST.get('next') or '/'
+    context = {'active_nav': '', 'errors': {}, 'next': next_url}
 
     if request.method == 'POST':
         username = request.POST.get('username', '').strip()
@@ -70,17 +71,17 @@ def register_view(request):
         password = request.POST.get('password', '')
         password_confirm = request.POST.get('password_confirm', '')
 
-        # Validation
+        # Friendly validation
         if not username or len(username) < 3:
             context['errors']['username'] = 'Username must be at least 3 characters.'
-        elif not re.match(r'^[a-zA-Z0-9_]+$', username):
-            context['errors']['username'] = 'Username can only contain letters, numbers, and underscores.'
+        elif not re.match(r'^[a-zA-Z0-9_.-]+$', username):
+            context['errors']['username'] = 'Username can only contain letters, numbers, dots, and underscores.'
 
-        if not email or '@' not in email:
-            context['errors']['email'] = 'A valid email is required.'
+        if not email or '@' not in email or '.' not in email.split('@')[-1]:
+            context['errors']['email'] = 'A valid email address is required.'
 
-        if not password or len(password) < 8:
-            context['errors']['password'] = 'Password must be at least 8 characters.'
+        if not password or len(password) < 6:
+            context['errors']['password'] = 'Password must be at least 6 characters.'
         elif password != password_confirm:
             context['errors']['password_confirm'] = 'Passwords do not match.'
 
@@ -99,9 +100,9 @@ def register_view(request):
                         display_name=display_name or username,
                         role='user',
                     )
-                    # Auto-login
+                    # Auto-login immediately upon registration
                     session_key = SessionRepository.create_session(user_id)
-                    response = HttpResponseRedirect('/')
+                    response = HttpResponseRedirect(next_url)
                     from django.conf import settings
                     response.set_cookie(
                         settings.SESSION_COOKIE_NAME,
@@ -114,7 +115,7 @@ def register_view(request):
                     return response
                 except Exception as e:
                     logger.error("Registration error: %s", e)
-                    context['errors']['general'] = 'An error occurred. Please try again.'
+                    context['errors']['general'] = 'An error occurred during account creation. Please try again.'
 
         context['username'] = username
         context['email'] = email

@@ -22,12 +22,12 @@
 
       <form method="POST" action="{% url 'accounts:login' %}" class="space-y-4">
         {% csrf_token %}
-        <input type="hidden" name="next" value="{{ next }}">
+        <input type="hidden" name="next" value="{{ next|default:'/' }}">
 
         <div>
-          <label for="email" class="form-label text-xs">Email Address</label>
-          <input type="email" id="email" name="email" value="{{ email|default:'' }}" required autocomplete="email"
-            class="form-input text-xs sm:text-sm py-2.5" placeholder="researcher@institution.org">
+          <label for="email" class="form-label text-xs">Email or Username</label>
+          <input type="text" id="email" name="email" value="{{ email|default:'' }}" required autocomplete="username"
+            class="form-input text-xs sm:text-sm py-2.5" placeholder="username or you@example.com">
           {% if errors.email %}
           <p class="form-error">{{ errors.email }}</p>
           {% endif %}

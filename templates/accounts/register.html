@@ -8,8 +8,8 @@
     
     <div class="text-center mb-6">
       {% include "components/brand_logo.html" with brand_size="large" %}
-      <h1 class="text-2xl font-bold text-heading tracking-tight">Create your research account</h1>
-      <p class="text-xs text-secondary mt-1">Join the international polar network and bookmark expedition datasets.</p>
+      <h1 class="text-2xl font-bold text-heading tracking-tight">Create your account</h1>
+      <p class="text-xs text-secondary mt-1">Create a free account to explore research, bookmark datasets, and access the portal.</p>
     </div>
 
     <div class="card p-6 sm:p-8 rounded-2xl shadow-sm border border-border">
@@ -22,28 +22,29 @@
 
       <form method="POST" action="{% url 'accounts:register' %}" class="space-y-4">
         {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next|default:'/' }}">
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="username" class="form-label text-xs">Username</label>
             <input type="text" id="username" name="username" value="{{ username|default:'' }}" required autocomplete="username"
-              class="form-input text-xs sm:text-sm py-2" placeholder="j_polar">
+              class="form-input text-xs sm:text-sm py-2" placeholder="e.g. alex26">
             {% if errors.username %}
             <p class="form-error">{{ errors.username }}</p>
             {% endif %}
           </div>
 
           <div>
-            <label for="display_name" class="form-label text-xs">Full Name</label>
+            <label for="display_name" class="form-label text-xs">Your Name (Optional)</label>
             <input type="text" id="display_name" name="display_name" value="{{ display_name|default:'' }}"
-              class="form-input text-xs sm:text-sm py-2" placeholder="Dr. Eleanor Vance">
+              class="form-input text-xs sm:text-sm py-2" placeholder="e.g. Alex Johnson">
           </div>
         </div>
 
         <div>
-          <label for="email" class="form-label text-xs">Institutional Email</label>
+          <label for="email" class="form-label text-xs">Email Address</label>
           <input type="email" id="email" name="email" value="{{ email|default:'' }}" required autocomplete="email"
-            class="form-input text-xs sm:text-sm py-2" placeholder="you@institution.org">
+            class="form-input text-xs sm:text-sm py-2" placeholder="you@example.com">
           {% if errors.email %}
           <p class="form-error">{{ errors.email }}</p>
           {% endif %}
@@ -53,7 +54,7 @@
           <div>
             <label for="password" class="form-label text-xs">Password</label>
             <input type="password" id="password" name="password" required autocomplete="new-password"
-              class="form-input text-xs sm:text-sm py-2" placeholder="Min. 8 chars">
+              class="form-input text-xs sm:text-sm py-2" placeholder="At least 6 characters">
             {% if errors.password %}
             <p class="form-error">{{ errors.password }}</p>
             {% endif %}
@@ -70,7 +71,7 @@
         </div>
 
         <button type="submit" class="btn btn-primary w-full justify-center py-2.5 text-xs sm:text-sm font-semibold rounded-xl shadow-xs mt-2">
-          Create Account
+          Create Account & Sign In
         </button>
       </form>
 
