@@ -595,12 +595,100 @@ def run_seed():
             'title': 'Research Vessel Sir David Attenborough Departs Port Stanley for Bellingshausen Sea',
             'summary': 'The 60-day oceanographic cruise will deploy moored sediment traps and continuous plankton recorders across newly exposed coastal polynyas.',
             'body': 'Equipped with heavy seismic reflection systems and automated biological profilers, the expedition crew has embarked on its winter science leg to investigate rapid changes in benthic habitats following shelf iceberg detachment.',
-            'news_type': 'expedition_update',
+            'news_type': 'expedition_dispatch',
             'source': 'Falkland Islands Logistics Depot',
             'location': 'Port Stanley / Bellingshausen Sea',
             'status': 'published',
             'published_at': '2026-04-02T14:00:00Z',
             'created_at': '2026-04-02T14:00:00Z'
+        },
+        {
+            'title': 'Ny-Ålesund Atmospheric Observatory Records Earliest Spring Ozone Recovery',
+            'summary': 'Balloon-borne ozonesonde profiles over Svalbard show stratospheric column recovery two weeks ahead of the 20-year climatological baseline.',
+            'body': 'Continuous lidar and Dobson spectrophotometer measurements at Zeppelin Station indicate that early polar vortex breakup facilitated rapid mid-latitude air mass mixing across the European Arctic.',
+            'news_type': 'research_update',
+            'source': 'Zeppelin Atmospheric Observatory',
+            'location': 'Ny-Ålesund, Svalbard',
+            'status': 'published',
+            'published_at': '2026-04-10T09:30:00Z',
+            'created_at': '2026-04-10T09:30:00Z'
+        },
+        {
+            'title': 'Autonomous Submersible Maps Previously Uncharted Sub-Ice Cavities Beneath Thwaites',
+            'summary': 'Acoustic multibeam sonar surveys beneath the Eastern Ice Shelf reveal steep basal terrace formations accelerating warm-water intrusion.',
+            'body': 'Deployed through a 600-meter hot-water borehole, the AUV completed 14 hours of autonomous navigation, capturing sub-meter bathymetry and high-frequency salinity gradients along the grounding zone.',
+            'news_type': 'discovery',
+            'source': 'International Thwaites Glacier Collaboration',
+            'location': 'Amundsen Sea, West Antarctica',
+            'status': 'published',
+            'published_at': '2026-04-18T11:15:00Z',
+            'created_at': '2026-04-18T11:15:00Z'
+        },
+        {
+            'title': 'Arctic Science Ministerial Symposium 2026 Opens Call for Data Contributions',
+            'summary': 'Polar data centers and early-career researchers are invited to submit interoperable cryosphere datasets and field protocols before June 15.',
+            'body': 'This year’s symposium focuses on Pan-Arctic permafrost carbon accounting, community-led coastal observing networks, and open-access satellite altimetry harmonization.',
+            'news_type': 'event',
+            'source': 'Arctic Council Secretariat',
+            'location': 'Tromsø, Norway / Virtual',
+            'status': 'published',
+            'published_at': '2026-04-25T16:00:00Z',
+            'created_at': '2026-04-25T16:00:00Z'
+        },
+        {
+            'title': 'MOSAiC Buoy Network Reports Thinning Multi-Year Ice Across Central Arctic Basin',
+            'summary': 'Autonomous ice mass-balance buoys drifting toward Fram Strait indicate a 14% reduction in winter thermodynamic ice growth compared to 2020.',
+            'body': 'Telemetry transmitted via Iridium satellites shows sustained ocean heat flux from the Atlantic water layer delaying basal freezing beneath second-year floes.',
+            'news_type': 'research_update',
+            'source': 'Central Arctic Buoy Array',
+            'location': 'Fram Strait / 84°N',
+            'status': 'published',
+            'published_at': '2026-05-03T07:45:00Z',
+            'created_at': '2026-05-03T07:45:00Z'
+        },
+        {
+            'title': 'New Subglacial Lake Network Identified Under East Antarctic Dome A',
+            'summary': 'Airborne ice-penetrating radar transects uncover 18 interconnected subglacial reservoirs cycling meltwater beneath 3.8 km of ice.',
+            'body': 'Phase-sensitive radar interferometry detected seasonal surface elevation shifts of up to 1.2 meters, confirming active basal drainage events along the Gamburtsev Mountain flanks.',
+            'news_type': 'discovery',
+            'source': 'Polar Airborne Geophysics Consortium',
+            'location': 'Dome A, East Antarctica',
+            'status': 'published',
+            'published_at': '2026-05-12T13:20:00Z',
+            'created_at': '2026-05-12T13:20:00Z'
+        },
+        {
+            'title': 'Summit Station Completes Winterover Resupply and Radiation Array Calibration',
+            'summary': 'LC-130 ski-equipped aircraft delivered 12 metric tons of cryogenic instrumentation and solar-powered eddy-covariance towers to central Greenland.',
+            'body': 'Technicians completed baseline calibration of the broadband pyrgeometer and snow-albedo sensors ahead of the peak melt-season observation window.',
+            'news_type': 'expedition_dispatch',
+            'source': 'Summit Camp Operations',
+            'location': 'Greenland Ice Sheet (72°N)',
+            'status': 'published',
+            'published_at': '2026-05-19T18:10:00Z',
+            'created_at': '2026-05-19T18:10:00Z'
+        },
+        {
+            'title': 'CryoSat-2 and ICESat-2 Joint Calibration Workshop Scheduled for September',
+            'summary': 'Cryosphere remote-sensing teams will convene in Hobart to align radar and laser freeboard retrievals for the 2026–2027 Austral Summer.',
+            'body': 'Sessions will cover snow-depth uncertainty reduction, waveform retracking over rough deformed sea ice, and open-source Python processing pipelines.',
+            'news_type': 'event',
+            'source': 'Polar Remote Sensing Working Group',
+            'location': 'Hobart, Tasmania',
+            'status': 'published',
+            'published_at': '2026-05-27T10:00:00Z',
+            'created_at': '2026-05-27T10:00:00Z'
+        },
+        {
+            'title': 'Open-Access Polar Telemetry API v2.4 Released for Partner Stations',
+            'summary': 'Updated schema supports real-time permafrost borehole thermistors, AWS wind-gust streams, and automated DOI minting for field logs.',
+            'body': 'Partner observatories in Svalbard, Toolik Lake, and McMurdo Sound can now stream standardized JSON-LD metadata directly into the PolarScope Knowledge Repository.',
+            'news_type': 'announcement',
+            'source': 'PolarScope Infrastructure Team',
+            'location': 'Global Polar Network',
+            'status': 'published',
+            'published_at': '2026-06-04T12:00:00Z',
+            'created_at': '2026-06-04T12:00:00Z'
         }
     ]
 

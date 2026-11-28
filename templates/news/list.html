@@ -66,9 +66,9 @@
     <a href="{% url 'news:list' %}" class="filter-pill {% if not selected_type %}active{% endif %}">
       All Updates
     </a>
-    {% for t in news_types %}
-    <a href="{% url 'news:list' %}?type={{ t }}" class="filter-pill {% if selected_type == t %}active{% endif %}">
-      {{ t|title }}
+    {% for t in news_type_choices %}
+    <a href="{% url 'news:list' %}?type={{ t.value }}" class="filter-pill {% if selected_type == t.value %}active{% endif %}">
+      {{ t.label }}
     </a>
     {% endfor %}
   </div>
@@ -78,12 +78,12 @@
     {% for item in news_items %}
     <article class="card p-5 rounded-2xl hover:border-slate-300 dark:hover:border-slate-700 transition">
       <div class="flex items-center gap-2 mb-2">
-        <span class="tag tag-blue font-semibold uppercase">{{ item.type|default:"Bulletin" }}</span>
+        <span class="tag tag-blue font-semibold uppercase">{{ item.display_type|default:"Bulletin" }}</span>
         {% if item.location %}
         <span class="meta-text">{{ item.location }}</span>
         {% endif %}
         <span class="dot-sep">·</span>
-        <span class="meta-text">{{ item.published_at|default:"Recent" }}</span>
+        <span class="meta-text">{{ item.display_date|default:"Recent" }}</span>
       </div>
       
       <h2 class="text-base sm:text-lg font-bold text-heading leading-snug">
