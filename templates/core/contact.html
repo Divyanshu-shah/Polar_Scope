@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Contact Us — Polar Scope{% endblock %}
-{% block meta_description %}Get in touch with the Polar Scope science coordination team for general inquiries, research collaborations, technical support, and feedback.{% endblock %}
+{% block title %}Contact Us — Integrated Polar Science Outreach Platform{% endblock %}
+{% block meta_description %}Get in touch with the Polar Scope outreach coordination team for research collaboration, repository and data access, education and outreach, resource contribution, technical support, and feedback.{% endblock %}
 
 {% block content %}
 <style>
@@ -12,7 +12,7 @@
     gap: 2rem;
     align-items: start;
   }
-  @media (min-width: 900px) {
+  @media (min-width: 992px) {
     .contact-layout-grid {
       grid-template-columns: 5fr 7fr;
       gap: 2.5rem;
@@ -30,121 +30,82 @@
   }
 </style>
 
-<!-- 1. Hero Banner with Polar Panorama -->
-<section class="relative isolate min-h-[20rem] sm:min-h-[24rem] overflow-hidden bg-slate-950 flex items-center border-b border-border">
-  <img src="{% static 'images/contact-hero.jpg' %}" alt="Polar research outpost and satellite station"
+<!-- 1. Polar Communication Hero Banner -->
+<section class="relative isolate min-h-[20rem] sm:min-h-[23rem] overflow-hidden bg-slate-950 flex items-center border-b border-border">
+  <img src="{% static 'images/contact-hero.jpg' %}" alt="Polar research outpost and satellite communication station"
     class="absolute inset-0 h-full w-full object-cover object-[50%_50%] brightness-95">
   <div class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-slate-900/40"></div>
-  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
 
   <div class="relative mx-auto w-full max-w-wide px-4 sm:px-6 py-12 sm:py-16">
     <div class="max-w-2xl">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-cyan-300 text-xs font-semibold uppercase tracking-wider mb-4 backdrop-blur-sm">
         <i data-lucide="radio" class="w-3.5 h-3.5"></i>
-        <span>Station Communications</span>
+        <span>Polar Communications</span>
       </div>
       <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight">
         Contact Polar Scope
       </h1>
       <p class="mt-3.5 max-w-xl text-sm sm:text-base text-slate-200 leading-relaxed">
-        Connect with our science team, report telemetry issues, or propose cross-institution research collaborations across Arctic and Antarctic disciplines.
+        Connecting researchers, educators, students, and citizens with the Integrated Polar Science Outreach Platform. Reach our team for collaboration, dataset queries, or outreach inquiries.
       </p>
     </div>
   </div>
 </section>
 
-<!-- 2. Main Content Container -->
+<!-- 2. Main Content Area -->
 <div class="bg-paper py-10 sm:py-14 md:py-16">
   <div class="max-w-wide mx-auto px-4 sm:px-6">
 
     <div class="contact-layout-grid">
 
-      <!-- Left Column: Station Channels & Outposts -->
+      <!-- Left Column: Channel Guidance & Project Scope -->
       <div class="space-y-6">
 
-        <!-- Communication Inlets Card -->
-        <div class="card p-6 rounded-2xl shadow-xs border border-border">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-accent flex items-center gap-2 mb-5">
-            <i data-lucide="mail" class="w-4 h-4"></i>
-            <span>Communication Inlets</span>
+        <!-- Outreach Coordination Card -->
+        <div class="card p-6 sm:p-7 rounded-2xl shadow-xs border border-border">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-accent flex items-center gap-2 mb-4">
+            <i data-lucide="compass" class="w-4 h-4"></i>
+            <span>Platform Coordination</span>
           </h2>
+          <p class="text-xs sm:text-sm text-secondary leading-relaxed mb-5">
+            Polar Scope serves as an integrated digital portal unifying polar research datasets, educational resources, expedition bulletins, and multimedia archives across the Arctic and Antarctic.
+          </p>
 
-          <div class="space-y-4 text-xs sm:text-sm">
-            <div class="flex items-start gap-3">
-              <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-accent flex items-center justify-center shrink-0">
-                <i data-lucide="send" class="w-4 h-4"></i>
-              </div>
-              <div>
-                <span class="text-tertiary text-xs block">General Inquiries</span>
-                <a href="mailto:admin@polarportal.org" class="text-heading font-medium font-mono hover:text-accent transition">admin@polarportal.org</a>
-              </div>
+          <div class="space-y-3.5 text-xs text-secondary border-t border-border/70 pt-4">
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+              <span><strong class="text-heading font-medium">Research Collaboration:</strong> Joint data initiatives and scientific cross-linking.</span>
             </div>
-
-            <div class="flex items-start gap-3">
-              <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
-                <i data-lucide="git-pull-request" class="w-4 h-4"></i>
-              </div>
-              <div>
-                <span class="text-tertiary text-xs block">Research Collaboration</span>
-                <a href="mailto:scientist@polarportal.org" class="text-heading font-medium font-mono hover:text-accent transition">scientist@polarportal.org</a>
-              </div>
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+              <span><strong class="text-heading font-medium">Repository Access:</strong> Citation guidance, open dataset licensing, and downloads.</span>
             </div>
-
-            <div class="flex items-start gap-3">
-              <div class="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
-                <i data-lucide="shield-check" class="w-4 h-4"></i>
-              </div>
-              <div>
-                <span class="text-tertiary text-xs block">Administration & Registry</span>
-                <a href="mailto:admin@polarscope.org" class="text-heading font-medium font-mono hover:text-accent transition">admin@polarscope.org</a>
-              </div>
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+              <span><strong class="text-heading font-medium">Education & Media:</strong> School curricula, multimedia asset licensing, and outreach.</span>
             </div>
           </div>
         </div>
 
-        <!-- Primary Field Outposts -->
-        <div class="card p-6 rounded-2xl shadow-xs border border-border">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-secondary flex items-center gap-2 mb-4">
-            <i data-lucide="map-pin" class="w-4 h-4 text-accent"></i>
-            <span>Primary Science Stations</span>
-          </h2>
-          <div class="space-y-3.5 text-xs text-secondary leading-relaxed">
-            <div class="border-b border-border/60 pb-3">
-              <span class="font-bold text-heading text-xs block mb-0.5">Ny-Ålesund Atmospheric Outpost</span>
-              <span class="font-mono text-[11px] text-tertiary block">78°55'N, 11°56'E</span>
-              <span>Kongsfjorden, Spitsbergen, Svalbard</span>
-            </div>
-            <div class="border-b border-border/60 pb-3">
-              <span class="font-bold text-heading text-xs block mb-0.5">McMurdo Station Logistics Facility</span>
-              <span class="font-mono text-[11px] text-tertiary block">77°50'S, 166°40'E</span>
-              <span>Ross Island, Antarctica</span>
-            </div>
-            <div>
-              <span class="font-bold text-heading text-xs block mb-0.5">Summit Environmental Observatory</span>
-              <span class="font-mono text-[11px] text-tertiary block">72°34'N, 38°27'W</span>
-              <span>Central Greenland Ice Sheet Dome</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Protocol Note -->
+        <!-- Operational Note -->
         <div class="p-5 rounded-2xl bg-cream dark:bg-slate-900 border border-border text-xs text-secondary flex items-start gap-3">
           <i data-lucide="clock" class="w-4 h-4 text-accent shrink-0 mt-0.5"></i>
           <div>
-            <span class="font-semibold text-heading block mb-1">Operational Response Protocol</span>
-            <span>Due to rotating high-latitude field shifts, queries are typically reviewed within 24–48 business hours by the on-duty science coordinator.</span>
+            <span class="font-semibold text-heading block mb-1">Response Window</span>
+            <span>All inquiries are routed to the central administrator registry and typically reviewed within 24–48 business hours.</span>
           </div>
         </div>
 
       </div>
 
-      <!-- Right Column: Interactive Contact Form -->
+      <!-- Right Column: Clean Contact Form -->
       <div>
         <div class="card p-6 sm:p-8 md:p-10 rounded-2xl shadow-sm border border-border">
 
           <div class="mb-6 pb-4 border-b border-border/60">
-            <h2 class="text-xl sm:text-2xl font-bold text-heading tracking-tight">Transmit a Dispatch</h2>
-            <p class="text-xs sm:text-sm text-secondary mt-1">Submit your message below. All submissions are indexed into the central telemetry registry.</p>
+            <h2 class="text-xl sm:text-2xl font-bold text-heading tracking-tight">Send an Inquiry</h2>
+            <p class="text-xs sm:text-sm text-secondary mt-1">Fill out the form below to reach the Polar Scope coordination desk.</p>
           </div>
 
           <!-- Success Alert -->
@@ -152,8 +113,8 @@
           <div class="mb-6 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs sm:text-sm flex items-start gap-3" role="alert">
             <i data-lucide="check-circle" class="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5"></i>
             <div>
-              <span class="font-bold block text-sm">Transmission Received</span>
-              <p class="mt-0.5 leading-relaxed">Your message has been securely recorded into the Polar Scope central registry. Our coordination team will follow up via your email shortly.</p>
+              <span class="font-bold block text-sm">Message Sent Successfully</span>
+              <p class="mt-0.5 leading-relaxed">Thank you for contacting Polar Scope. Your message has been logged in our system and our team will get back to you promptly.</p>
             </div>
           </div>
           {% endif %}
@@ -176,7 +137,7 @@
                   Full Name <span class="text-red-500">*</span>
                 </label>
                 <input type="text" id="contact-name" name="name" value="{{ form_data.name|default:'' }}" required
-                  class="form-input text-xs sm:text-sm py-2.5" placeholder="e.g. Dr. Eleanor Vance">
+                  class="form-input text-xs sm:text-sm py-2.5">
                 {% if errors.name %}
                 <p class="form-error">{{ errors.name }}</p>
                 {% endif %}
@@ -188,25 +149,36 @@
                   Email Address <span class="text-red-500">*</span>
                 </label>
                 <input type="email" id="contact-email" name="email" value="{{ form_data.email|default:'' }}" required autocomplete="email"
-                  class="form-input text-xs sm:text-sm py-2.5" placeholder="you@institution.org">
+                  class="form-input text-xs sm:text-sm py-2.5">
                 {% if errors.email %}
                 <p class="form-error">{{ errors.email }}</p>
                 {% endif %}
               </div>
             </div>
 
-            <!-- Inquiry Category -->
-            <div>
-              <label for="contact-category" class="form-label text-xs">
-                Inquiry Category <span class="text-red-500">*</span>
-              </label>
-              <select id="contact-category" name="category" class="form-input text-xs sm:text-sm py-2.5 bg-card">
-                {% for key, label in categories %}
-                <option value="{{ key }}" {% if form_data.category == key %}selected{% endif %}>
-                  {{ label }}
-                </option>
-                {% endfor %}
-              </select>
+            <div class="contact-field-row">
+              <!-- Optional Institution/Organization -->
+              <div>
+                <label for="contact-organization" class="form-label text-xs">
+                  Institution / Organization <span class="text-tertiary font-normal">(Optional)</span>
+                </label>
+                <input type="text" id="contact-organization" name="organization" value="{{ form_data.organization|default:'' }}"
+                  class="form-input text-xs sm:text-sm py-2.5">
+              </div>
+
+              <!-- Inquiry Type (Category) -->
+              <div>
+                <label for="contact-category" class="form-label text-xs">
+                  Inquiry Type <span class="text-red-500">*</span>
+                </label>
+                <select id="contact-category" name="category" class="form-input text-xs sm:text-sm py-2.5 bg-card">
+                  {% for key, label in categories %}
+                  <option value="{{ key }}" {% if form_data.category == key %}selected{% endif %}>
+                    {{ label }}
+                  </option>
+                  {% endfor %}
+                </select>
+              </div>
             </div>
 
             <!-- Subject -->
@@ -215,7 +187,7 @@
                 Subject <span class="text-red-500">*</span>
               </label>
               <input type="text" id="contact-subject" name="subject" value="{{ form_data.subject|default:'' }}" required
-                class="form-input text-xs sm:text-sm py-2.5" placeholder="Summary of your inquiry or proposal">
+                class="form-input text-xs sm:text-sm py-2.5">
               {% if errors.subject %}
               <p class="form-error">{{ errors.subject }}</p>
               {% endif %}
@@ -227,8 +199,7 @@
                 Message <span class="text-red-500">*</span>
               </label>
               <textarea id="contact-message" name="message" rows="5" required
-                class="form-input text-xs sm:text-sm py-2.5 leading-relaxed resize-y"
-                placeholder="Provide detailed context regarding your question, dataset request, or collaboration objectives...">{{ form_data.message|default:'' }}</textarea>
+                class="form-input text-xs sm:text-sm py-2.5 leading-relaxed resize-y">{{ form_data.message|default:'' }}</textarea>
               {% if errors.message %}
               <p class="form-error">{{ errors.message }}</p>
               {% endif %}
@@ -238,7 +209,7 @@
             <div class="pt-2">
               <button type="submit" class="btn btn-primary w-full sm:w-auto px-7 py-3 text-xs sm:text-sm font-semibold rounded-xl shadow-xs inline-flex items-center justify-center gap-2">
                 <i data-lucide="send" class="w-4 h-4"></i>
-                <span>Transmit Message</span>
+                <span>Submit Inquiry</span>
               </button>
             </div>
 
@@ -247,6 +218,64 @@
         </div>
       </div>
 
+    </div>
+
+    <!-- 3. Project-Relevant FAQ Section -->
+    <div class="mt-16 pt-12 border-t border-border">
+      <div class="max-w-3xl mb-8">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-semibold uppercase tracking-wider mb-2">
+          <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+          <span>Frequently Asked Questions</span>
+        </div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-heading">Polar Scope Outreach & Data FAQ</h2>
+        <p class="text-xs sm:text-sm text-secondary mt-1">Quick answers to common questions about data access, research collaboration, and educational use.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- FAQ 1 -->
+        <div class="card p-5 rounded-2xl border border-border">
+          <h3 class="text-sm font-bold text-heading flex items-center gap-2 mb-2">
+            <i data-lucide="database" class="w-4 h-4 text-accent shrink-0"></i>
+            <span>Are datasets openly accessible for students and researchers?</span>
+          </h3>
+          <p class="text-xs sm:text-sm text-secondary leading-relaxed">
+            Yes. All published datasets in the Polar Scope Repository are open-access for educational and academic research. Metadata, DOI links, and file formats (CSV, NetCDF, GeoTIFF) are listed on individual resource pages.
+          </p>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="card p-5 rounded-2xl border border-border">
+          <h3 class="text-sm font-bold text-heading flex items-center gap-2 mb-2">
+            <i data-lucide="share-2" class="w-4 h-4 text-accent shrink-0"></i>
+            <span>How can institutions contribute resources or media?</span>
+          </h3>
+          <p class="text-xs sm:text-sm text-secondary leading-relaxed">
+            Institutions and expedition teams can select "Resource Contribution" in the form above. Our editorial team reviews submitted datasets, articles, and media before publishing to the platform.
+          </p>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="card p-5 rounded-2xl border border-border">
+          <h3 class="text-sm font-bold text-heading flex items-center gap-2 mb-2">
+            <i data-lucide="book-open" class="w-4 h-4 text-accent shrink-0"></i>
+            <span>Can educators use Polar Scope material for classroom curricula?</span>
+          </h3>
+          <p class="text-xs sm:text-sm text-accent-content text-secondary leading-relaxed">
+            Absolutely. Articles, media infographics, and expedition bulletins are curated to support STEM education and public outreach on Arctic and Antarctic climate science.
+          </p>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="card p-5 rounded-2xl border border-border">
+          <h3 class="text-sm font-bold text-heading flex items-center gap-2 mb-2">
+            <i data-lucide="shield-check" class="w-4 h-4 text-accent shrink-0"></i>
+            <span>How are contact submissions handled and tracked?</span>
+          </h3>
+          <p class="text-xs sm:text-sm text-secondary leading-relaxed">
+            All submitted inquiries are securely recorded in the platform's central MongoDB database and reviewed by administrators who manage and resolve requests through the dedicated admin dashboard.
+          </p>
+        </div>
+      </div>
     </div>
 
   </div>

@@ -706,6 +706,7 @@ def users_list(request):
 def feedback_list(request):
     q = request.GET.get('q', '').strip()
     category = request.GET.get('category', '').strip().lower()
+    status = request.GET.get('status', '').strip().lower()
 
     # Handle deletion / status update if requested by admin
     if request.method == 'POST':
@@ -718,15 +719,31 @@ def feedback_list(request):
                 'feedback', item_id
             )
             return redirect('dashboard:feedback_list')
-        elif action == 'mark_reviewed' and item_id:
-            FeedbackRepository.update_by_id(item_id, {'status': 'reviewed'})
+        elif action == 'mark_resolved' and item_id:
+            FeedbackRepository.update_by_id(item_id, {'status': 'resolved'})
+            AuditLogRepository.log_action(
+                str(request.current_user['_id']), 'resolve_inquiry',
+                'feedback', item_id
+            )
+            return redirect('dashboard:feedback_list')
+        elif action == 'mark_pending' and item_id:
+            FeedbackRepository.update_by_id(item_id, {'status': 'pending'})
+            AuditLogRepository.log_action(
+                str(request.current_user['_id']), 'reopen_inquiry',
+                'feedback', item_id
+            )
             return redirect('dashboard:feedback_list')
 
-    total = FeedbackRepository.count_submissions(query=q or None, category=category or None)
+    total = FeedbackRepository.count_submissions(
+        query=q or None,
+        category=category or None,
+        status=status or None
+    )
     page, skip, total_pages, page_range = _paginate(request, total)
     items = FeedbackRepository.search_submissions(
         query=q or None,
         category=category or None,
+        status=status or None,
         skip=skip,
         limit=PER_PAGE
     )
@@ -737,6 +754,7 @@ def feedback_list(request):
         'total': total,
         'q': q,
         'selected_category': category,
+        'selected_status': status,
         'categories': FeedbackRepository.CATEGORIES,
         'current_page': page,
         'total_pages': total_pages,

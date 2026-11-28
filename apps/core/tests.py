@@ -27,7 +27,7 @@ class CoreViewsTest(SimpleTestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Contact Polar Scope')
         self.assertContains(response, 'Research Collaboration')
-        self.assertContains(response, 'General Inquiry')
+        self.assertContains(response, 'Repository &amp; Data Access')
 
     def test_contact_form_validation_errors(self):
         response = self.client.post('/contact/', {
@@ -46,14 +46,16 @@ class CoreViewsTest(SimpleTestCase):
         response = self.client.post('/contact/', {
             'name': 'Dr. Eleanor Vance',
             'email': 'scientist@polarportal.org',
+            'organization': 'Polar Science Consortium',
             'category': 'collaboration',
             'subject': 'Svalbard Lidar Campaign Data Sharing',
             'message': 'We would like to coordinate telemetry data sharing with the Ny-Ålesund observatory.',
         })
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'Transmission Received')
+        self.assertContains(response, 'Message Sent Successfully')
         self.assertTrue(mock_create.called)
         args, kwargs = mock_create.call_args
         self.assertEqual(kwargs['name'], 'Dr. Eleanor Vance')
         self.assertEqual(kwargs['email'], 'scientist@polarportal.org')
+        self.assertEqual(kwargs['organization'], 'Polar Science Consortium')
         self.assertEqual(kwargs['category'], 'collaboration')

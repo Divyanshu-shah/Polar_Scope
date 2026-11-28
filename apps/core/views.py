@@ -53,12 +53,13 @@ def about(request):
 
 def contact(request):
     """
-    Contact Us view — allows public users and researchers to submit inquiries,
-    collaboration proposals, technical support requests, and feedback.
+    Contact Us view — allows researchers, students, educators, and the public
+    to get in touch with the Polar Scope outreach coordination team.
+    Handles inquiries for research collaboration, data access, education,
+    resource contribution, technical support, and platform feedback.
     Submissions are stored in MongoDB via FeedbackRepository.
     """
     from database.repositories.content import FeedbackRepository
-    import re
 
     categories = FeedbackRepository.CATEGORIES
     valid_category_keys = {cat[0] for cat in categories}
@@ -79,13 +80,15 @@ def contact(request):
     if request.method == 'POST':
         name = request.POST.get('name', '').strip()
         email = request.POST.get('email', '').strip()
-        category = request.POST.get('category', 'general').strip().lower()
+        organization = request.POST.get('organization', '').strip()
+        category = request.POST.get('category', 'collaboration').strip().lower()
         subject = request.POST.get('subject', '').strip()
         message = request.POST.get('message', '').strip()
 
         form_data = {
             'name': name,
             'email': email,
+            'organization': organization,
             'category': category,
             'subject': subject,
             'message': message,
@@ -100,7 +103,7 @@ def contact(request):
             context['errors']['email'] = 'Please provide a valid email address.'
 
         if category not in valid_category_keys:
-            category = 'general'
+            category = 'collaboration'
 
         if not subject or len(subject) < 3:
             context['errors']['subject'] = 'Please provide a subject line (at least 3 characters).'
@@ -117,13 +120,14 @@ def contact(request):
                     subject=subject,
                     message=message,
                     category=category,
+                    organization=organization,
                     user_id=user_id,
                 )
                 context['success'] = True
                 context['form_data'] = {}  # Clear form on successful submission
             except Exception as e:
                 logger.error("Error saving contact submission: %s", e)
-                context['errors']['general'] = 'An unexpected error occurred while transmitting your dispatch. Please try again.'
+                context['errors']['general'] = 'An unexpected error occurred while sending your message. Please try again.'
 
     return render(request, 'core/contact.html', context)
 
