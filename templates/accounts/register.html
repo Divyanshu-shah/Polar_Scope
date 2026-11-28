@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account — Integrated Polar Science{% endblock %}
+
+{% block content %}
+<div class="py-16 md:py-24 px-4 sm:px-6">
+  <div class="max-w-md mx-auto">
+    
+    <div class="text-center mb-6">
+      {% include "components/brand_logo.html" with brand_size="large" %}
+      <h1 class="text-2xl font-bold text-heading tracking-tight">Create your research account</h1>
+      <p class="text-xs text-secondary mt-1">Join the international polar network and bookmark expedition datasets.</p>
+    </div>
+
+    <div class="card p-6 sm:p-8 rounded-2xl shadow-sm border border-border">
+      {% if errors.general %}
+      <div class="mb-5 p-3 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-900/40 text-red-700 dark:text-red-300 text-xs flex items-start gap-2">
+        <i data-lucide="alert-circle" class="w-4 h-4 mt-0.5 shrink-0"></i>
+        <span>{{ errors.general }}</span>
+      </div>
+      {% endif %}
+
+      <form method="POST" action="{% url 'accounts:register' %}" class="space-y-4">
+        {% csrf_token %}
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="username" class="form-label text-xs">Username</label>
+            <input type="text" id="username" name="username" value="{{ username|default:'' }}" required autocomplete="username"
+              class="form-input text-xs sm:text-sm py-2" placeholder="j_polar">
+            {% if errors.username %}
+            <p class="form-error">{{ errors.username }}</p>
+            {% endif %}
+          </div>
+
+          <div>
+            <label for="display_name" class="form-label text-xs">Full Name</label>
+            <input type="text" id="display_name" name="display_name" value="{{ display_name|default:'' }}"
+              class="form-input text-xs sm:text-sm py-2" placeholder="Dr. Eleanor Vance">
+          </div>
+        </div>
+
+        <div>
+          <label for="email" class="form-label text-xs">Institutional Email</label>
+          <input type="email" id="email" name="email" value="{{ email|default:'' }}" required autocomplete="email"
+            class="form-input text-xs sm:text-sm py-2" placeholder="you@institution.org">
+          {% if errors.email %}
+          <p class="form-error">{{ errors.email }}</p>
+          {% endif %}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="password" class="form-label text-xs">Password</label>
+            <input type="password" id="password" name="password" required autocomplete="new-password"
+              class="form-input text-xs sm:text-sm py-2" placeholder="Min. 8 chars">
+            {% if errors.password %}
+            <p class="form-error">{{ errors.password }}</p>
+            {% endif %}
+          </div>
+
+          <div>
+            <label for="password_confirm" class="form-label text-xs">Confirm Password</label>
+            <input type="password" id="password_confirm" name="password_confirm" required autocomplete="new-password"
+              class="form-input text-xs sm:text-sm py-2" placeholder="Re-enter password">
+            {% if errors.password_confirm %}
+            <p class="form-error">{{ errors.password_confirm }}</p>
+            {% endif %}
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-full justify-center py-2.5 text-xs sm:text-sm font-semibold rounded-xl shadow-xs mt-2">
+          Create Account
+        </button>
+      </form>
+
+      <p class="mt-6 pt-5 border-t border-border text-center text-xs text-secondary">
+        Already registered?
+        <a href="{% url 'accounts:login' %}" class="text-accent font-semibold hover:underline">Sign in</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block title %}Inquiries & Feedback — Dashboard — Polar Science Portal{% endblock %}
+
+{% block dashboard_content %}
+<div class="space-y-6">
+  <div class="pb-4 border-b border-border">
+    <h2 class="text-xl font-serif text-ink font-medium">Inquiries & Community Feedback</h2>
+    <p class="text-xs text-muted mt-0.5">Total inquiries received: {{ total }} messages</p>
+  </div>
+
+  <!-- Feedback items -->
+  <div class="space-y-4">
+    {% for item in items %}
+    <div class="card p-5 text-xs">
+      <div class="flex items-center justify-between text-muted text-2xs mb-2">
+        <span class="font-medium text-ink text-xs">{{ item.name|default:"Anonymous Inquirer" }} &lt;{{ item.email }}&gt;</span>
+        <span class="font-mono">{{ item.created_at|default:"Recent" }}</span>
+      </div>
+      <p class="text-ink leading-relaxed text-sm bg-cream p-3 rounded border border-border">{{ item.message }}</p>
+    </div>
+    {% empty %}
+    <div class="empty-state card">
+      <i data-lucide="message-square" class="w-10 h-10 mx-auto mb-3 opacity-30"></i>
+      <h3 class="font-sans text-sm font-semibold text-ink">No Inquiries</h3>
+      <p class="text-xs text-muted mt-1">No feedback or inquiry submissions recorded yet.</p>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% include "components/pagination.html" with current_page=current_page total_pages=total_pages base_url=request.path query_params=request.GET %}
+</div>
+{% endblock %}

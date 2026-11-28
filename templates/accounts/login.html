@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In — Integrated Polar Science{% endblock %}
+
+{% block content %}
+<div class="py-16 md:py-24 px-4 sm:px-6">
+  <div class="max-w-md mx-auto">
+    
+    <div class="text-center mb-6">
+      {% include "components/brand_logo.html" with brand_size="large" %}
+      <h1 class="text-2xl font-bold text-heading tracking-tight">Sign in to your account</h1>
+      <p class="text-xs text-secondary mt-1">Access your saved research datasets, media files, and bookmarks.</p>
+    </div>
+
+    <div class="card p-6 sm:p-8 rounded-2xl shadow-sm border border-border">
+      {% if errors.general %}
+      <div class="mb-5 p-3 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-900/40 text-red-700 dark:text-red-300 text-xs flex items-start gap-2">
+        <i data-lucide="alert-circle" class="w-4 h-4 mt-0.5 shrink-0"></i>
+        <span>{{ errors.general }}</span>
+      </div>
+      {% endif %}
+
+      <form method="POST" action="{% url 'accounts:login' %}" class="space-y-4">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+
+        <div>
+          <label for="email" class="form-label text-xs">Email Address</label>
+          <input type="email" id="email" name="email" value="{{ email|default:'' }}" required autocomplete="email"
+            class="form-input text-xs sm:text-sm py-2.5" placeholder="researcher@institution.org">
+          {% if errors.email %}
+          <p class="form-error">{{ errors.email }}</p>
+          {% endif %}
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="password" class="form-label text-xs mb-0">Password</label>
+          </div>
+          <input type="password" id="password" name="password" required autocomplete="current-password"
+            class="form-input text-xs sm:text-sm py-2.5" placeholder="••••••••">
+          {% if errors.password %}
+          <p class="form-error">{{ errors.password }}</p>
+          {% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-primary w-full justify-center py-2.5 text-xs sm:text-sm font-semibold rounded-xl shadow-xs">
+          Sign In to Portal
+        </button>
+      </form>
+
+      <p class="mt-6 pt-5 border-t border-border text-center text-xs text-secondary">
+        Don't have an account yet?
+        <a href="{% url 'accounts:register' %}" class="text-accent font-semibold hover:underline">Register now</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}
