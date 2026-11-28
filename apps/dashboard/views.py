@@ -701,17 +701,43 @@ def users_list(request):
     return render(request, 'dashboard/users_list.html', context)
 
 
-# ─── Feedback ──────────────────────────────────────────
+# ─── Feedback & Contact Inquiries ──────────────────────────
 @admin_required
 def feedback_list(request):
-    total = FeedbackRepository.count()
+    q = request.GET.get('q', '').strip()
+    category = request.GET.get('category', '').strip().lower()
+
+    # Handle deletion / status update if requested by admin
+    if request.method == 'POST':
+        action = request.POST.get('action')
+        item_id = request.POST.get('item_id')
+        if action == 'delete' and item_id:
+            FeedbackRepository.delete_by_id(item_id)
+            AuditLogRepository.log_action(
+                str(request.current_user['_id']), 'delete_inquiry',
+                'feedback', item_id
+            )
+            return redirect('dashboard:feedback_list')
+        elif action == 'mark_reviewed' and item_id:
+            FeedbackRepository.update_by_id(item_id, {'status': 'reviewed'})
+            return redirect('dashboard:feedback_list')
+
+    total = FeedbackRepository.count_submissions(query=q or None, category=category or None)
     page, skip, total_pages, page_range = _paginate(request, total)
-    items = FeedbackRepository.find_many(sort=[('created_at', -1)], skip=skip, limit=PER_PAGE)
+    items = FeedbackRepository.search_submissions(
+        query=q or None,
+        category=category or None,
+        skip=skip,
+        limit=PER_PAGE
+    )
 
     context = {
         'admin_nav': 'feedback',
         'items': items,
         'total': total,
+        'q': q,
+        'selected_category': category,
+        'categories': FeedbackRepository.CATEGORIES,
         'current_page': page,
         'total_pages': total_pages,
         'page_range': page_range,

@@ -27,6 +27,13 @@
           class="py-5 transition {% if active_nav == 'news' %}font-semibold text-accent{% else %}text-secondary hover:text-accent{% endif %}">News</a>
         <a href="/about/"
           class="py-5 transition {% if active_nav == 'about' %}font-semibold text-accent{% else %}text-secondary hover:text-accent{% endif %}">About</a>
+        <a href="{% url 'core:contact' %}"
+          class="relative py-5 transition {% if active_nav == 'contact' %}font-semibold text-accent{% else %}text-secondary hover:text-accent{% endif %}">
+          Contact
+          {% if active_nav == 'contact' %}
+          <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-accent rounded-full"></span>
+          {% endif %}
+        </a>
       </nav>
 
       <!-- Right Controls: Search, Theme Toggle, Auth -->
@@ -79,6 +86,7 @@
       <a href="/media-archive/" class="block py-2 text-secondary hover:text-heading">Media</a>
       <a href="/news/" class="block py-2 text-secondary hover:text-heading">News</a>
       <a href="/about/" class="block py-2 text-secondary hover:text-heading">About</a>
+      <a href="{% url 'core:contact' %}" class="block py-2 {% if active_nav == 'contact' %}text-accent font-semibold{% else %}text-secondary hover:text-heading{% endif %}">Contact</a>
       <hr class="border-border my-2">
       <button id="mobile-theme-toggle-btn" type="button"
         class="w-full flex items-center justify-between py-2 text-secondary text-left">

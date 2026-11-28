@@ -7,6 +7,7 @@ app_name = 'core'
 urlpatterns = [
     path('', views.homepage, name='homepage'),
     path('about/', views.about, name='about'),
+    path('contact/', views.contact, name='contact'),
     # Direct friendly topic redirects
     path('arctic-research/', RedirectView.as_view(url='/explore/arctic-research/', permanent=False), name='arctic_research_redirect'),
     path('antarctic-research/', RedirectView.as_view(url='/explore/antarctic-research/', permanent=False), name='antarctic_research_redirect'),

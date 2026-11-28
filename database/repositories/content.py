@@ -175,6 +175,57 @@ class BookmarkRepository(BaseRepository):
 class FeedbackRepository(BaseRepository):
     collection_name = 'feedback'
 
+    CATEGORIES = [
+        ('general', 'General Inquiry'),
+        ('collaboration', 'Research Collaboration'),
+        ('support', 'Technical Support'),
+        ('feedback', 'Feedback & Suggestions'),
+    ]
+
+    @classmethod
+    def create_submission(cls, name, email, subject, message, category='general', user_id=None):
+        doc = {
+            'name': name.strip(),
+            'email': email.strip().lower(),
+            'subject': subject.strip(),
+            'message': message.strip(),
+            'category': category.strip().lower() if category else 'general',
+            'user_id': to_object_id(user_id) if user_id else None,
+            'status': 'new',
+            'created_at': now_utc(),
+        }
+        return cls.insert(doc)
+
+    @classmethod
+    def search_submissions(cls, query=None, category=None, skip=0, limit=20):
+        filter_dict = {}
+        if category:
+            filter_dict['category'] = category
+        if query:
+            regex_q = {'$regex': query.strip(), '$options': 'i'}
+            filter_dict['$or'] = [
+                {'name': regex_q},
+                {'email': regex_q},
+                {'subject': regex_q},
+                {'message': regex_q},
+            ]
+        return cls.find_many(filter_dict, sort=[('created_at', DESCENDING)], skip=skip, limit=limit)
+
+    @classmethod
+    def count_submissions(cls, query=None, category=None):
+        filter_dict = {}
+        if category:
+            filter_dict['category'] = category
+        if query:
+            regex_q = {'$regex': query.strip(), '$options': 'i'}
+            filter_dict['$or'] = [
+                {'name': regex_q},
+                {'email': regex_q},
+                {'subject': regex_q},
+                {'message': regex_q},
+            ]
+        return cls.count(filter_dict)
+
 
 class AuditLogRepository(BaseRepository):
     collection_name = 'audit_log'
