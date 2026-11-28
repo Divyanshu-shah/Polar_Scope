@@ -27,7 +27,7 @@
         <div>
           <label for="email" class="form-label text-xs">Email or Username</label>
           <input type="text" id="email" name="email" value="{{ email|default:'' }}" required autocomplete="username"
-            class="form-input text-xs sm:text-sm py-2.5" placeholder="username or you@example.com">
+            class="form-input text-xs sm:text-sm py-2.5">
           {% if errors.email %}
           <p class="form-error">{{ errors.email }}</p>
           {% endif %}
@@ -38,7 +38,7 @@
             <label for="password" class="form-label text-xs mb-0">Password</label>
           </div>
           <input type="password" id="password" name="password" required autocomplete="current-password"
-            class="form-input text-xs sm:text-sm py-2.5" placeholder="••••••••">
+            class="form-input text-xs sm:text-sm py-2.5">
           {% if errors.password %}
           <p class="form-error">{{ errors.password }}</p>
           {% endif %}
