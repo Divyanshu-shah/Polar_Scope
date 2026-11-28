@@ -17,9 +17,13 @@
   </div>
   <div class="leading-none text-left">
     <div class="text-2xl font-black tracking-wider">
+      {% if brand_theme == "light_text" or brand_theme == "auth" %}
+      <span class="text-white">POLAR</span> <span style="color: #60A5FA;">SCOPE</span>
+      {% else %}
       <span class="text-heading">POLAR</span> <span style="color: #60A5FA;">SCOPE</span>
+      {% endif %}
     </div>
-    <div class="mt-1 text-md font-semibold tracking-widest text-accent uppercase">
+    <div class="mt-1 text-md font-semibold tracking-widest uppercase {% if brand_theme == 'light_text' or brand_theme == 'auth' %}text-sky-300{% else %}text-accent{% endif %}">
       Integrated Polar Science
     </div>
   </div>
