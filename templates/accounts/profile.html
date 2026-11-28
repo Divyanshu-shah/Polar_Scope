@@ -101,19 +101,19 @@
         </div>
       </div>
 
-      <!-- Card 4: Account Status -->
+      <!-- Card 4: Account Status & Current Visit -->
       <div class="admin-profile-stat-card">
         <div class="admin-profile-stat-left">
           <div class="admin-profile-stat-icon-wrap admin-profile-stat-icon-green">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              <polyline points="9 12 11 14 15 10"></polyline>
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
             </svg>
           </div>
           <div class="admin-profile-stat-info">
-            <span class="admin-profile-stat-label">Account Status</span>
-            <span class="admin-profile-stat-value admin-profile-stat-value-green">Active</span>
-            <span class="admin-profile-stat-sub">Encrypted & Secure</span>
+            <span class="admin-profile-stat-label">Active Session</span>
+            <span class="admin-profile-stat-value admin-profile-stat-value-green">{{ current_day_str }}, {{ current_time_str }}</span>
+            <span class="admin-profile-stat-sub">Updated on visit</span>
           </div>
         </div>
       </div>
@@ -236,17 +236,16 @@
               <span class="admin-profile-meta-value">{{ joined_full_str }}</span>
             </li>
 
-            <!-- Last Login -->
+            <!-- Current Visit / Live Session -->
             <li class="admin-profile-meta-item">
               <div class="admin-profile-meta-left">
                 <svg class="admin-profile-meta-icon w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="10"></circle>
                   <polyline points="12 6 12 12 16 14"></polyline>
                 </svg>
-                <span>Last Login</span>
+                <span>Current Visit</span>
               </div>
-              <!-- prettier-ignore -->
-              <span class="admin-profile-meta-value">{{ last_login_str }}</span>
+              <span class="admin-profile-meta-value">{{ active_now_str }}</span>
             </li>
 
             <!-- Account Role -->

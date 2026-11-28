@@ -182,9 +182,23 @@ def profile_view(request):
     except Exception:
         context['bookmark_count'] = 0
 
-    # Dynamic timestamps based on real user data or current time
+    # Real-time visit timestamp and user timestamps
     from datetime import datetime, timezone
     now_dt = datetime.now(timezone.utc)
+
+    # When the user visits their profile, update their last_active timestamp in the DB
+    try:
+        user_id = request.current_user.get('_id') if request.current_user else None
+        if user_id:
+            UserRepository.update_by_id(user_id, {'last_active': now_dt})
+    except Exception:
+        pass
+
+    # Current visit day and time (e.g., "Sunday, 12:35 AM" or "Nov. 29, 2026 at 12:35 AM")
+    current_day_str = now_dt.strftime("%A")                    # e.g., "Sunday"
+    current_date_str = now_dt.strftime("%b. %d, %Y")            # e.g., "Nov. 29, 2026"
+    current_time_str = now_dt.strftime("%I:%M %p").lstrip('0')  # e.g., "12:35 AM"
+    active_now_str = f"{current_day_str}, {current_date_str} at {current_time_str}"
 
     created_at = user.get('created_at')
     if not created_at:
@@ -197,11 +211,13 @@ def profile_view(request):
 
     try:
         joined_date_str = created_at.strftime("%b. %d, %Y")
-        joined_time_str = created_at.strftime("%I:%M %p").lstrip('0').lower()
+        joined_time_str = created_at.strftime("%I:%M %p").lstrip('0')
+        joined_day_str = created_at.strftime("%A")
     except Exception:
         joined_date_str = now_dt.strftime("%b. %d, %Y")
-        joined_time_str = now_dt.strftime("%I:%M %p").lstrip('0').lower()
-    joined_full_str = f"{joined_date_str}, {joined_time_str}"
+        joined_time_str = now_dt.strftime("%I:%M %p").lstrip('0')
+        joined_day_str = now_dt.strftime("%A")
+    joined_full_str = f"{joined_day_str}, {joined_date_str} at {joined_time_str}"
 
     last_login_raw = user.get('last_login')
     if not last_login_raw:
@@ -213,11 +229,12 @@ def profile_view(request):
             last_login_raw = now_dt
 
     try:
+        last_login_day = last_login_raw.strftime("%A")
         last_login_date = last_login_raw.strftime("%b. %d, %Y")
-        last_login_time = last_login_raw.strftime("%I:%M %p").lstrip('0').lower()
-        last_login_str = f"{last_login_date}, {last_login_time}"
+        last_login_time = last_login_raw.strftime("%I:%M %p").lstrip('0')
+        last_login_str = f"{last_login_day}, {last_login_date} at {last_login_time}"
     except Exception:
-        last_login_str = f"{now_dt.strftime('%b. %d, %Y')}, {now_dt.strftime('%I:%M %p').lstrip('0').lower()}"
+        last_login_str = f"{now_dt.strftime('%A')}, {now_dt.strftime('%b. %d, %Y')} at {now_dt.strftime('%I:%M %p').lstrip('0')}"
 
     role = user.get('role', 'user')
     is_admin = (role == 'admin')
@@ -265,6 +282,10 @@ def profile_view(request):
     context['joined_time_str'] = joined_time_str
     context['joined_full_str'] = joined_full_str
     context['last_login_str'] = last_login_str
+    context['current_day_str'] = current_day_str
+    context['current_date_str'] = current_date_str
+    context['current_time_str'] = current_time_str
+    context['active_now_str'] = active_now_str
     context['role_display'] = role_display
     context['session_id_masked'] = session_id_masked
     context['ip_address'] = ip_address
