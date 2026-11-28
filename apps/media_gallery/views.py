@@ -7,6 +7,7 @@ from django.shortcuts import render
 from django.templatetags.static import static
 from database.repositories.content import MediaAssetRepository, CategoryRepository
 from database.repositories.base import to_object_id
+from accounts.decorators import login_required
 
 logger = logging.getLogger('polar')
 
@@ -230,6 +231,7 @@ def _format_media_item(item):
     return item
 
 
+@login_required
 def media_list(request):
     """Media archive listing."""
     media_type = request.GET.get('type', '')
@@ -295,6 +297,7 @@ def media_list(request):
     return render(request, 'media_gallery/list.html', context)
 
 
+@login_required
 def media_detail(request, media_id):
     """Single media asset detail page."""
     item = None

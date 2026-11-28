@@ -35,6 +35,7 @@ def _paginate(request, total):
     return page, skip, total_pages, page_range
 
 
+@login_required
 def repository_list(request):
     """Knowledge repository listing with search, filters, and pagination."""
     q = request.GET.get('q', '').strip()
@@ -143,6 +144,7 @@ def repository_list(request):
     return render(request, 'repository/list.html', context)
 
 
+@login_required
 def resource_detail(request, resource_id):
     """Single research resource detail page."""
     resource = ResourceRepository.find_by_id(resource_id)

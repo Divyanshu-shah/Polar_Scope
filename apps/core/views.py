@@ -11,6 +11,9 @@ from database.repositories.content import (
 logger = logging.getLogger('polar')
 
 
+from accounts.decorators import login_required
+
+
 def homepage(request):
     """
     Editorial homepage with featured content, search, recent resources,
@@ -44,6 +47,7 @@ def homepage(request):
     return render(request, 'core/homepage.html', context)
 
 
+@login_required
 def about(request):
     """About Polar Scope and its purpose."""
     return render(request, 'core/about.html', {

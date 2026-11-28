@@ -128,15 +128,15 @@ def overview(request):
 
     except Exception as e:
         logger.warning(f"Database query failed in overview: {e}")
-        total_resources = 5
-        published_resources = 5
+        total_resources = 0
+        published_resources = 0
         draft_resources = 0
-        total_articles = 3
-        published_articles = 3
+        total_articles = 0
+        published_articles = 0
         draft_articles = 0
-        total_media = 3
-        total_news = 2
-        total_users = 4
+        total_media = 0
+        total_news = 0
+        total_users = 0
         recent_audit = []
         recent_resources = []
         recent_articles = []
@@ -144,15 +144,15 @@ def overview(request):
     context = {
         'admin_nav': 'overview',
         'active_nav': 'dashboard',
-        'total_resources': total_resources if total_resources else 5,
-        'published_resources': published_resources if total_resources else 5,
+        'total_resources': total_resources,
+        'published_resources': published_resources,
         'draft_resources': draft_resources,
-        'total_articles': total_articles if total_articles else 3,
-        'published_articles': published_articles if total_articles else 3,
+        'total_articles': total_articles,
+        'published_articles': published_articles,
         'draft_articles': draft_articles,
-        'total_media': total_media if total_media else 3,
-        'total_news': total_news or 2,
-        'total_users': total_users if total_users else 4,
+        'total_media': total_media,
+        'total_news': total_news,
+        'total_users': total_users,
         'recent_audit': recent_audit,
         'recent_resources': recent_resources,
         'recent_articles': recent_articles,

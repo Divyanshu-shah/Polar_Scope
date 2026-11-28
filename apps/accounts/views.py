@@ -3,6 +3,7 @@ Account views — login, register, logout, profile, bookmarks.
 """
 from django.shortcuts import render, redirect
 from django.http import HttpResponseRedirect
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.middleware.csrf import get_token
 from database.repositories.users import UserRepository
 from database.repositories.sessions import SessionRepository
@@ -23,8 +24,25 @@ def _add_flash(request, msg_type, text):
 
 
 def login_view(request):
-    next_url = request.GET.get('next') or request.POST.get('next') or '/'
-    context = {'active_nav': '', 'errors': {}, 'next': next_url}
+    raw_next = request.GET.get('next') or request.POST.get('next') or '/'
+    # Validate redirect url to prevent open redirect vulnerabilities
+    if url_has_allowed_host_and_scheme(raw_next, allowed_hosts={request.get_host()}):
+        next_url = raw_next
+    else:
+        next_url = '/'
+
+    # Friendly prompt when an unauthenticated guest attempts to access a protected page
+    is_required = request.GET.get('required') == '1' or bool(request.GET.get('next'))
+    prompt_message = None
+    if is_required and not request.current_user:
+        prompt_message = "Please sign in or create an account to continue exploring Polar Scope."
+
+    context = {
+        'active_nav': '',
+        'errors': {},
+        'next': next_url,
+        'prompt_message': prompt_message,
+    }
 
     if request.method == 'POST':
         login_input = request.POST.get('email', '').strip()  # accepts email or username

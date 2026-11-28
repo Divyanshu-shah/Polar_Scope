@@ -5,6 +5,7 @@ import math
 import logging
 from django.shortcuts import render
 from database.repositories.content import NewsRepository
+from accounts.decorators import login_required
 
 logger = logging.getLogger('polar')
 
@@ -141,6 +142,7 @@ def _format_news_item(item):
     return item
 
 
+@login_required
 def news_list(request):
     """News listing with type filters and pagination."""
     news_type = request.GET.get('type', '')
@@ -191,6 +193,7 @@ def news_list(request):
     return render(request, 'news/list.html', context)
 
 
+@login_required
 def news_detail(request, news_id):
     """Single news item detail page."""
     item = None

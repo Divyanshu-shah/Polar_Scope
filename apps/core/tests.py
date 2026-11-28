@@ -13,9 +13,24 @@ class CoreViewsTest(SimpleTestCase):
         response = self.client.get('/')
         self.assertEqual(response.status_code, 200)
 
-    def test_about_page_status(self):
+    def test_about_page_requires_login(self):
+        response = self.client.get('/about/')
+        self.assertEqual(response.status_code, 302)
+        self.assertIn('/accounts/login/', response.url)
+
+    @patch('database.repositories.sessions.SessionRepository.get_session')
+    @patch('database.repositories.users.UserRepository.find_by_id')
+    def test_about_page_authenticated_access(self, mock_find_user, mock_get_sess):
+        mock_get_sess.return_value = {'user_id': 'user123', 'expires_at': None}
+        mock_find_user.return_value = {
+            '_id': 'user123',
+            'username': 'polarresearcher',
+            'role': 'user',
+        }
+        self.client.cookies['polar_session'] = 'active-session-key'
         response = self.client.get('/about/')
         self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'About Polar Scope')
 
     def test_custom_404_handler(self):
         response = self.client.get('/nonexistent-polar-route-404/')

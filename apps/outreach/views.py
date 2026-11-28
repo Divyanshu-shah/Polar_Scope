@@ -6,6 +6,7 @@ from django.shortcuts import render
 from django.http import Http404
 from database.repositories.content import ArticleRepository, CategoryRepository, ResourceRepository
 from database.repositories.base import to_object_id
+from accounts.decorators import login_required
 import logging
 
 logger = logging.getLogger('polar')
@@ -357,6 +358,7 @@ TOPIC_CONFIGS = {
 }
 
 
+@login_required
 def explore_index(request):
     """Explore polar science — topic overview."""
     context = {
@@ -798,6 +800,7 @@ REAL_ARCTIC_ARTICLES = [
 ]
 
 
+@login_required
 def topic_detail(request, slug):
     """Individual topic landing page with related articles and resources."""
     topic = TOPIC_MAP.get(slug)
@@ -882,6 +885,7 @@ def topic_detail(request, slug):
     return render(request, 'outreach/topic_detail.html', context)
 
 
+@login_required
 def article_detail(request, article_id):
     """Full article reading page."""
     article = ArticleRepository.find_by_id(article_id)
