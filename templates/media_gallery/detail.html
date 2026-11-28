@@ -32,14 +32,22 @@
       Your browser does not support HTML5 video.
     </video>
     {% elif item.media_type == 'audio' and item.file_url %}
-    <div class="p-12 w-full text-center bg-slate-900 text-white">
+    <div class="p-8 sm:p-12 w-full text-center bg-slate-900 text-white flex flex-col items-center">
+      {% if item.thumbnail_url %}
+      <div class="w-full max-w-md h-56 rounded-xl overflow-hidden mb-6 border border-white/10 shadow-lg">
+        <img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" class="w-full h-full object-cover">
+      </div>
+      {% else %}
       <div class="w-16 h-16 rounded-2xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center mx-auto mb-6">
         <i data-lucide="volume-2" class="w-8 h-8"></i>
       </div>
+      {% endif %}
       <audio controls class="w-full max-w-lg mx-auto">
-        <source src="{{ item.file_url }}">
+        <source src="{{ item.file_url }}" type="audio/wav">
+        <source src="{{ item.file_url }}" type="audio/mpeg">
         Your browser does not support HTML5 audio.
       </audio>
+      <span class="text-[0.6875rem] font-mono text-cyan-400/80 mt-3 block">Sub-Ice Hydrophone Field Audio Stream</span>
     </div>
     {% elif item.file_url %}
     <img src="{{ item.file_url }}" alt="{{ item.title }}" class="w-full max-h-[640px] object-contain">

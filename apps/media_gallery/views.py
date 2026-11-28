@@ -15,157 +15,179 @@ PER_PAGE = 18
 MEDIA_TYPE_LABELS = {
     'photo': 'Photography',
     'video': 'Expedition Video',
-    'audio': 'Hydroacoustic Audio',
+    'audio': 'Hydrophone Audio',
     'document': 'Field Documentation',
 }
 
+# 12 distinct media assets with unique subjects, media types, and actual files on disk
 FALLBACK_MEDIA = [
     {
         '_id': 'media_01',
         'id': 'media_01',
         'title': 'Glacial Calving Event at Jakobshavn Isbræ (Ilulissat Icefjord)',
-        'description': 'High-resolution time-lapse photography capturing a massive calving event along the Greenland ice sheet margin, releasing tabular icebergs exceeding 80 meters in freeboard height.',
+        'description': 'High-resolution field photography capturing a massive calving event along the Greenland ice sheet margin, discharging tabular icebergs exceeding 80 meters in freeboard height.',
         'media_type': 'photo',
-        'file_path': 'images/stations/station-summit-greenland.jpg',
+        'file_path': 'images/news-glacier.jpg',
+        'thumbnail_path': 'images/news-glacier.jpg',
         'creator': 'Greenland Aerial Observation Unit',
         'credit': 'Polar Science Media Archive / CC BY 4.0',
         'location': '69°13\'N, 51°06\'W (Disko Bay, Western Greenland)',
+        'category_slug': 'glaciology',
         'created_at': '2026-01-12'
     },
     {
         '_id': 'media_02',
         'id': 'media_02',
-        'title': 'Drone Flyover Across McMurdo Sound & Antarctic Sea Ice Margin',
-        'description': 'High-definition 1080p aerial survey documentation capturing ice pressure ridges, leads, and operational field logistics over coastal Antarctica.',
+        'title': 'Drone Aerial Survey: McMurdo Sound Sea Ice Margin & Station Outpost',
+        'description': 'Continuous 1080p aerial survey documentation capturing pressure ridges, open tidal leads, and polar logistics operations across the Ross Island ice shelf.',
         'media_type': 'video',
         'file_path': 'videos/Drone_flying_over_Antarctic_station_1080p_20261027152010.mp4',
         'thumbnail_path': 'images/station-mcmurdo.jpg',
         'creator': 'Antarctic Drone Science Unit',
         'credit': 'NSF / Integrated Polar Science',
         'location': '77°50\'S, 166°40\'E (Ross Island, Antarctica)',
+        'category_slug': 'scientific-expeditions',
         'created_at': '2026-01-28'
     },
     {
         '_id': 'media_03',
         'id': 'media_03',
-        'title': 'Research Vessel Icebreaker Navigating Heavy Arctic Pack Ice',
-        'description': '4K cinematography of an icebreaker cutting continuous channels through 2-meter-thick multi-year floes during winter scientific transects.',
+        'title': 'Weddell Seal Acoustic Vocalizations Captured via Sub-Ice Hydrophone',
+        'description': 'Deep sub-ice acoustic recording at 45 meters depth beneath McMurdo fast ice, capturing characteristic frequency-modulated descending chirps, trills, and echo-ranging signals.',
+        'media_type': 'audio',
+        'file_path': 'audio/weddell-seal-hydrophone.wav',
+        'thumbnail_path': 'images/topic-polar-wildlife.jpg',
+        'creator': 'Antarctic Bioacoustics Observatory',
+        'credit': 'Antarctic Ocean Acoustics Archive / CC BY 4.0',
+        'location': '77°51\'S, 166°39\'E (McMurdo Sound, Antarctica)',
+        'category_slug': 'polar-wildlife',
+        'created_at': '2026-02-04'
+    },
+    {
+        '_id': 'media_04',
+        'id': 'media_04',
+        'title': 'Icebreaker Polarstern Transecting Multi-Year Ice in Central Arctic Basin',
+        'description': 'High-latitude aerial footage documenting heavy ice-breaking operations through 2-meter multi-year pack ice during the MOSAiC drift experiment.',
         'media_type': 'video',
         'file_path': 'videos/hero-drone.mp4',
         'thumbnail_path': 'images/res-icebreaker.jpg',
         'creator': 'MOSAiC Expedition Media Team',
         'credit': 'AWI / Polar Science Portal',
         'location': '85°20\'N, 134°12\'E (Central Arctic Basin)',
+        'category_slug': 'scientific-expeditions',
         'created_at': '2026-02-14'
-    },
-    {
-        '_id': 'media_04',
-        'id': 'media_04',
-        'title': 'Emperor Penguin Colony Fast-Ice Phenology Monitoring',
-        'description': 'Close-range telephoto documentation of adult and juvenile emperor penguins adapting to late-season sea-ice breakup in the Weddell Sea.',
-        'media_type': 'photo',
-        'file_path': 'images/media-emperor-penguins.jpg',
-        'creator': 'Antarctic Wildlife Biometrics Group',
-        'credit': 'British Antarctic Survey Archive',
-        'location': '74°00\'S, 30°00\'W (Weddell Sea, Antarctica)',
-        'created_at': '2026-02-28'
     },
     {
         '_id': 'media_05',
         'id': 'media_05',
-        'title': 'Ny-Ålesund International Atmospheric & Arctic Marine Observatory',
-        'description': 'High-latitude atmospheric monitoring station overlooking Kongsfjorden, equipped with lidar columns, greenhouse gas inlets, and solar trackers.',
+        'title': 'Emperor Penguin Colony Fast-Ice Phenology Monitoring in Weddell Sea',
+        'description': 'Field photography recording juvenile chick-rearing phenology, huddling dynamics, and sea-ice platform stability along the Riiser-Larsen Ice Shelf.',
         'media_type': 'photo',
-        'file_path': 'images/stations/station-ny-alesund.jpg',
-        'creator': 'Svalbard Integrated Observing System',
-        'credit': 'SIOS / PolarScope Archive',
-        'location': '78°55\'N, 11°56\'E (Ny-Ålesund, Spitsbergen)',
-        'created_at': '2026-03-05'
+        'file_path': 'images/media-emperor-penguins.jpg',
+        'thumbnail_path': 'images/media-emperor-penguins.jpg',
+        'creator': 'Antarctic Wildlife Biometrics Group',
+        'credit': 'British Antarctic Survey Archive',
+        'location': '74°00\'S, 30°00\'W (Weddell Sea, Antarctica)',
+        'category_slug': 'polar-wildlife',
+        'created_at': '2026-02-28'
     },
     {
         '_id': 'media_06',
         'id': 'media_06',
-        'title': 'Polar Bear Habitat and Hunting Corridors on Drifting Pack Ice',
-        'description': 'Field photography recording maternal polar bear tracking along freeze-up ice edges in the Svalbard Archipelago.',
-        'media_type': 'photo',
-        'file_path': 'images/pub-polar-bears.jpg',
-        'creator': 'Norwegian Polar Institute',
-        'credit': 'NPI Observational Science',
-        'location': '80°10\'N, 25°30\'E (Nordaustlandet, Svalbard)',
-        'created_at': '2026-03-15'
+        'title': 'Sub-Ice Glacial Stress Fracturing & Crevasse Booming Acoustics',
+        'description': 'Hydroacoustic telemetry capturing deep low-frequency resonant booms, acoustic emissions, and brittle strain fracturing within an active outlet glacier grounding zone.',
+        'media_type': 'audio',
+        'file_path': 'audio/glacial-crevasse-fracture.wav',
+        'thumbnail_path': 'images/topic-glaciology.jpg',
+        'creator': 'Glaciological Acoustics Research Group',
+        'credit': 'Cryosphere Dynamics Acoustic Network',
+        'location': '79°02\'N, 12°18\'E (Kongsvegen Glacier, Svalbard)',
+        'category_slug': 'glaciology',
+        'created_at': '2026-03-08'
     },
     {
         '_id': 'media_07',
         'id': 'media_07',
-        'title': 'Canadian High Arctic Research Station (CHARS) Permafrost Array',
-        'description': 'Panoramic view of the Cambridge Bay field laboratory and automated eddy-covariance towers monitoring greenhouse gas fluxes.',
+        'title': 'Zeppelin Atmospheric Observatory: Early Spring Ozone Column Sounding',
+        'description': 'High-latitude lidar and greenhouse gas monitoring laboratory perched at 474 meters above sea level over Kongsfjorden, tracking long-range aerosol transport.',
         'media_type': 'photo',
-        'file_path': 'images/stations/station-chars-canada.jpg',
-        'creator': 'Polar Knowledge Canada',
-        'credit': 'POLAR Canada / CC BY 4.0',
-        'location': '69°07\'N, 105°03\'W (Cambridge Bay, Nunavut)',
-        'created_at': '2026-03-22'
+        'file_path': 'images/station-ny-alesund.jpg',
+        'thumbnail_path': 'images/station-ny-alesund.jpg',
+        'creator': 'Svalbard Integrated Observing System',
+        'credit': 'SIOS / PolarScope Archive',
+        'location': '78°55\'N, 11°56\'E (Ny-Ålesund, Spitsbergen)',
+        'category_slug': 'atmospheric-science',
+        'created_at': '2026-03-15'
     },
     {
         '_id': 'media_08',
         'id': 'media_08',
-        'title': 'Toolik Field Station Tundra Ecosystem Warming Chambers',
-        'description': 'Long-term ecological research (LTER) experimental greenhouses measuring shrubification and active-layer deepening on the North Slope.',
+        'title': 'Maternal Polar Bear Tracking on Melting Summer Pack Ice',
+        'description': 'Telephoto lens study documenting adult polar bear and cub movement across thinning summer leads and melt ponds in the Barents Sea.',
         'media_type': 'photo',
-        'file_path': 'images/stations/station-toolik-alaska.jpg',
-        'creator': 'Institute of Arctic Biology',
-        'credit': 'University of Alaska Fairbanks',
-        'location': '68°38\'N, 149°36\'W (North Slope, Alaska)',
-        'created_at': '2026-04-02'
+        'file_path': 'images/pub-polar-bears.jpg',
+        'thumbnail_path': 'images/pub-polar-bears.jpg',
+        'creator': 'Norwegian Polar Institute',
+        'credit': 'NPI Observational Science',
+        'location': '80°10\'N, 25°30\'E (Nordaustlandet, Svalbard)',
+        'category_slug': 'polar-wildlife',
+        'created_at': '2026-03-24'
     },
     {
         '_id': 'media_09',
         'id': 'media_09',
-        'title': 'Rothera Research Station & Adelaide Island Glacial Ramp',
-        'description': 'Runway, marine biology labs, and Dash-7 aviation logistics hub supporting international polar science on the Antarctic Peninsula.',
+        'title': 'High-Arctic Meteorological Radiosonde Launch During Polar Vortex Disruption',
+        'description': 'Field meteorologists releasing helium weather balloons equipped with Vaisala RS41 radiosondes from Summit Camp at 3,216 meters elevation.',
         'media_type': 'photo',
-        'file_path': 'images/station-rothera.jpg',
-        'creator': 'British Antarctic Survey Operations',
-        'credit': 'BAS Media Unit',
-        'location': '67°34\'S, 68°08\'W (Adelaide Island, Antarctica)',
-        'created_at': '2026-04-12'
+        'file_path': 'images/stations/station-summit-greenland.jpg',
+        'thumbnail_path': 'images/stations/station-summit-greenland.jpg',
+        'creator': 'Greenland Environmental Observatory',
+        'credit': 'GEOSummit / NOAA GML',
+        'location': '72°34\'N, 38°27\'W (Summit Camp, Greenland)',
+        'category_slug': 'atmospheric-science',
+        'created_at': '2026-04-03'
     },
     {
         '_id': 'media_10',
         'id': 'media_10',
-        'title': 'Amundsen-Scott South Pole Station Atmospheric Clean Air Facility',
-        'description': 'Extreme-cold winterover installation situated at 2,835 meters elevation, measuring baseline hemispheric CO2 concentrations and cosmic microwave background.',
+        'title': 'Amundsen-Scott South Pole Station: Atmospheric Clean Air Facility',
+        'description': 'Extreme-cold winterover laboratory situated at 2,835 meters elevation, measuring baseline hemispheric CO2 concentrations and cosmic microwave background.',
         'media_type': 'photo',
         'file_path': 'images/station-south-pole.jpg',
+        'thumbnail_path': 'images/station-south-pole.jpg',
         'creator': 'United States Antarctic Program',
         'credit': 'USAP / National Science Foundation',
         'location': '90°00\'S (Geographic South Pole, Antarctica)',
-        'created_at': '2026-04-20'
+        'category_slug': 'antarctic-research',
+        'created_at': '2026-04-14'
     },
     {
         '_id': 'media_11',
         'id': 'media_11',
-        'title': 'Tabular Iceberg Dissolution & Basal Melting in High Seas',
-        'description': 'Marine expedition photography of an oceanic tabular iceberg drifting northward past the Southern Ocean polar front.',
+        'title': 'Tabular Iceberg Dissolution & Basal Melting in High Southern Seas',
+        'description': 'Oceanographic expedition photography of a massive tabular iceberg undergoing thermal erosion and wave notch undercut along the Southern Ocean polar front.',
         'media_type': 'photo',
         'file_path': 'images/news-iceberg.jpg',
+        'thumbnail_path': 'images/news-iceberg.jpg',
         'creator': 'Southern Ocean Observing System (SOOS)',
         'credit': 'SOOS Open Science Archive',
         'location': '59°15\'S, 45°20\'W (Scotia Sea)',
-        'created_at': '2026-04-29'
+        'category_slug': 'polar-oceans',
+        'created_at': '2026-04-26'
     },
     {
         '_id': 'media_12',
         'id': 'media_12',
-        'title': 'Sub-Ice Hydrophone Audio Recording: Underwater Glacial Fracturing',
-        'description': 'Continuous acoustic recording captured via deep hydrophone mooring listening to thermal stress cracking inside an active glacier grounding line.',
-        'media_type': 'audio',
-        'file_path': 'videos/hero-drone.mp4',
-        'thumbnail_path': 'images/news-glacier.jpg',
-        'creator': 'Polar Marine Bioacoustics Network',
-        'credit': 'Antarctic Ocean Acoustics',
-        'location': '77°50\'S, 166°40\'E (McMurdo Sound)',
-        'created_at': '2026-05-08'
+        'title': 'Polar Fieldwork Core Extraction on Kongsvegen Glacier Surface',
+        'description': 'Expedition glaciologists operating mechanical PICO hand augers to extract firn and ice cores for isotopic oxygen-18 paleoclimate reconstructions.',
+        'media_type': 'photo',
+        'file_path': 'images/resources/fg-01-polar-fieldwork.jpg',
+        'thumbnail_path': 'images/resources/fg-01-polar-fieldwork.jpg',
+        'creator': 'Arctic Glaciology Field Team',
+        'credit': 'International Arctic Science Committee',
+        'location': '79°00\'N, 12°25\'E (Kongsvegen, Svalbard)',
+        'category_slug': 'glaciology',
+        'created_at': '2026-05-04'
     }
 ]
 
@@ -209,7 +231,7 @@ def _format_media_item(item):
 
 
 def media_list(request):
-    """Media archive listing with type filters."""
+    """Media archive listing."""
     media_type = request.GET.get('type', '')
     category_id = request.GET.get('category', '')
     cat_oid = to_object_id(category_id) if category_id else None
