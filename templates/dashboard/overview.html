@@ -9,7 +9,7 @@
   <!-- ================================================================
        1. HERO BANNER: POLAR MOUNTAINS, SATELLITE & FROSTED DATE CARD
        ================================================================ -->
-  <div class="admin-banner" style="background-image: url({% static 'img/dashboard/banner-clean-perfect-2x.png' %});">
+  <div class="admin-banner" style="background-image: url({% static 'images/dashboard/banner-clean-perfect-2x.png' %});">
     <!-- Gradient overlay for maximum text contrast and legibility -->
     <div class="admin-banner-overlay"></div>
 
@@ -35,7 +35,7 @@
           <span>System Online</span>
         </div>
       </div>
-      <img src="{% static 'img/dashboard/globe-transparent.png' %}"
+      <img src="{% static 'images/dashboard/globe-transparent.png' %}"
            alt="Global Polar Telemetry"
            class="admin-banner-card-globe">
     </div>
@@ -171,7 +171,7 @@
             <div class="admin-dataset-row">
               <div class="admin-dataset-left">
                 <div class="admin-dataset-thumb">
-                  <img src="{% if forloop.counter == 1 %}{% static 'img/dashboard/dataset-1-2x.jpg' %}{% elif forloop.counter == 2 %}{% static 'img/dashboard/dataset-2-2x.jpg' %}{% elif forloop.counter == 3 %}{% static 'img/dashboard/dataset-3-2x.jpg' %}{% elif forloop.counter == 4 %}{% static 'img/dashboard/dataset-4-2x.jpg' %}{% else %}{% static 'img/dashboard/dataset-5-2x.jpg' %}{% endif %}"
+                  <img src="{% if forloop.counter == 1 %}{% static 'images/dashboard/dataset-1-2x.jpg' %}{% elif forloop.counter == 2 %}{% static 'images/dashboard/dataset-2-2x.jpg' %}{% elif forloop.counter == 3 %}{% static 'images/dashboard/dataset-3-2x.jpg' %}{% elif forloop.counter == 4 %}{% static 'images/dashboard/dataset-4-2x.jpg' %}{% else %}{% static 'images/dashboard/dataset-5-2x.jpg' %}{% endif %}"
                        alt="{{ r.title }}">
                 </div>
                 <div class="admin-dataset-info">
@@ -209,7 +209,7 @@
             <div class="admin-dataset-row">
               <div class="admin-dataset-left">
                 <div class="admin-dataset-thumb">
-                  <img src="{% static 'img/dashboard/dataset-1-2x.jpg' %}" alt="Polar Observation Field Guide">
+                  <img src="{% static 'images/dashboard/dataset-1-2x.jpg' %}" alt="Polar Observation Field Guide">
                 </div>
                 <div class="admin-dataset-info">
                   <div class="admin-dataset-title-line">
@@ -242,7 +242,7 @@
             <div class="admin-dataset-row">
               <div class="admin-dataset-left">
                 <div class="admin-dataset-thumb">
-                  <img src="{% static 'img/dashboard/dataset-2-2x.jpg' %}" alt="Antarctic Ice Shelf Change Detection">
+                  <img src="{% static 'images/dashboard/dataset-2-2x.jpg' %}" alt="Antarctic Ice Shelf Change Detection">
                 </div>
                 <div class="admin-dataset-info">
                   <div class="admin-dataset-title-line">
@@ -275,7 +275,7 @@
             <div class="admin-dataset-row">
               <div class="admin-dataset-left">
                 <div class="admin-dataset-thumb">
-                  <img src="{% static 'img/dashboard/dataset-3-2x.jpg' %}" alt="State of the Arctic Climate">
+                  <img src="{% static 'images/dashboard/dataset-3-2x.jpg' %}" alt="State of the Arctic Climate">
                 </div>
                 <div class="admin-dataset-info">
                   <div class="admin-dataset-title-line">
@@ -308,7 +308,7 @@
             <div class="admin-dataset-row">
               <div class="admin-dataset-left">
                 <div class="admin-dataset-thumb">
-                  <img src="{% static 'img/dashboard/dataset-4-2x.jpg' %}" alt="Permafrost Carbon Feedback">
+                  <img src="{% static 'images/dashboard/dataset-4-2x.jpg' %}" alt="Permafrost Carbon Feedback">
                 </div>
                 <div class="admin-dataset-info">
                   <div class="admin-dataset-title-line">
@@ -341,7 +341,7 @@
             <div class="admin-dataset-row">
               <div class="admin-dataset-left">
                 <div class="admin-dataset-thumb">
-                  <img src="{% static 'img/dashboard/dataset-5-2x.jpg' %}" alt="Weddell Sea Bottom Water">
+                  <img src="{% static 'images/dashboard/dataset-5-2x.jpg' %}" alt="Weddell Sea Bottom Water">
                 </div>
                 <div class="admin-dataset-info">
                   <div class="admin-dataset-title-line">
@@ -397,7 +397,7 @@
             <div class="admin-article-row">
               <div class="admin-article-left">
                 <div class="admin-article-thumb">
-                  <img src="{% if forloop.counter == 1 %}{% static 'img/dashboard/article-1-2x.jpg' %}{% elif forloop.counter == 2 %}{% static 'img/dashboard/article-2-2x.jpg' %}{% elif forloop.counter == 3 %}{% static 'img/dashboard/article-3-2x.jpg' %}{% elif forloop.counter == 4 %}{% static 'img/dashboard/article-4-2x.jpg' %}{% else %}{% static 'img/dashboard/article-5-2x.jpg' %}{% endif %}"
+                  <img src="{% if forloop.counter == 1 %}{% static 'images/dashboard/article-1-2x.jpg' %}{% elif forloop.counter == 2 %}{% static 'images/dashboard/article-2-2x.jpg' %}{% elif forloop.counter == 3 %}{% static 'images/dashboard/article-3-2x.jpg' %}{% elif forloop.counter == 4 %}{% static 'images/dashboard/article-4-2x.jpg' %}{% else %}{% static 'images/dashboard/article-5-2x.jpg' %}{% endif %}"
                        alt="{{ a.title }}">
                 </div>
                 <div class="admin-article-info">
@@ -422,7 +422,7 @@
             <div class="admin-article-row">
               <div class="admin-article-left">
                 <div class="admin-article-thumb">
-                  <img src="{% static 'img/dashboard/article-1-2x.jpg' %}" alt="The Midnight Canopy">
+                  <img src="{% static 'images/dashboard/article-1-2x.jpg' %}" alt="The Midnight Canopy">
                 </div>
                 <div class="admin-article-info">
                   <a href="{% url 'dashboard:articles_list' %}" class="admin-article-title">
@@ -444,7 +444,7 @@
             <div class="admin-article-row">
               <div class="admin-article-left">
                 <div class="admin-article-thumb">
-                  <img src="{% static 'img/dashboard/article-2-2x.jpg' %}" alt="The Thwaites Cavity">
+                  <img src="{% static 'images/dashboard/article-2-2x.jpg' %}" alt="The Thwaites Cavity">
                 </div>
                 <div class="admin-article-info">
                   <a href="{% url 'dashboard:articles_list' %}" class="admin-article-title">
@@ -466,7 +466,7 @@
             <div class="admin-article-row">
               <div class="admin-article-left">
                 <div class="admin-article-thumb">
-                  <img src="{% static 'img/dashboard/article-3-2x.jpg' %}" alt="Beneath Two Miles of Ice">
+                  <img src="{% static 'images/dashboard/article-3-2x.jpg' %}" alt="Beneath Two Miles of Ice">
                 </div>
                 <div class="admin-article-info">
                   <a href="{% url 'dashboard:articles_list' %}" class="admin-article-title">
@@ -488,7 +488,7 @@
             <div class="admin-article-row">
               <div class="admin-article-left">
                 <div class="admin-article-thumb">
-                  <img src="{% static 'img/dashboard/article-4-2x.jpg' %}" alt="Sea Ice Variability">
+                  <img src="{% static 'images/dashboard/article-4-2x.jpg' %}" alt="Sea Ice Variability">
                 </div>
                 <div class="admin-article-info">
                   <a href="{% url 'dashboard:articles_list' %}" class="admin-article-title">
@@ -510,7 +510,7 @@
             <div class="admin-article-row">
               <div class="admin-article-left">
                 <div class="admin-article-thumb">
-                  <img src="{% static 'img/dashboard/article-5-2x.jpg' %}" alt="Antarctic Krill Populations">
+                  <img src="{% static 'images/dashboard/article-5-2x.jpg' %}" alt="Antarctic Krill Populations">
                 </div>
                 <div class="admin-article-info">
                   <a href="{% url 'dashboard:articles_list' %}" class="admin-article-title">

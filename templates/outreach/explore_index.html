@@ -41,7 +41,7 @@ regions, bringing together science, exploration and real-world impact.{% endbloc
 <section
   class="relative isolate overflow-hidden border-b border-border bg-slate-950 min-h-[22rem] sm:min-h-[28rem] flex items-center">
   <!-- Panoramic Polar Landscape Background with Earth & Satellite -->
-  <img src="{% static 'img/hero-panorama.png' %}" alt="Polar panoramic landscape with Earth and satellite"
+  <img src="{% static 'images/hero-panorama.png' %}" alt="Polar panoramic landscape with Earth and satellite"
     class="absolute inset-0 h-full w-full object-cover object-[72%_center] sm:object-right-top brightness-95">
   <div class="explore-hero-overlay absolute inset-0"></div>
   <div class="explore-hero-bottom-overlay"></div>
@@ -140,7 +140,7 @@ regions, bringing together science, exploration and real-world impact.{% endbloc
         <!-- Card Image Header (Clickable Link) -->
         <a href="{% url 'outreach:topic_detail' t.slug %}" aria-label="Explore {{ t.name }}"
           class="block relative h-44 w-full overflow-hidden bg-slate-100 dark:bg-slate-800 cursor-pointer">
-          <img src="{% static t.image|default:'img/hero-panorama.png' %}" alt="{{ t.name }}"
+          <img src="{% static t.image|default:'images/hero-panorama.png' %}" alt="{{ t.name }}"
             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
 
           <!-- Overlapping Circular Icon Badge -->

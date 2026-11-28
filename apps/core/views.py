@@ -49,3 +49,13 @@ def about(request):
     return render(request, 'core/about.html', {
         'active_nav': 'about',
     })
+
+
+def custom_404(request, exception=None):
+    """Render custom 404 error page."""
+    return render(request, 'errors/404.html', status=404)
+
+
+def custom_500(request):
+    """Render custom 500 error page."""
+    return render(request, 'errors/500.html', status=500)

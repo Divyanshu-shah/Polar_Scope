@@ -9,6 +9,9 @@ class DashboardViewsTest(SimpleTestCase):
         self.client = Client()
 
     def test_dashboard_login_redirect(self):
-        # Protected dashboard route redirects unauthenticated users
         response = self.client.get('/dashboard/')
-        self.assertIn(response.status_code, [200, 302])
+        self.assertEqual(response.status_code, 302)
+
+    def test_dashboard_resources_login_redirect(self):
+        response = self.client.get('/dashboard/resources/')
+        self.assertEqual(response.status_code, 302)

@@ -8,9 +8,10 @@ class OutreachViewsTest(SimpleTestCase):
     def setUp(self):
         self.client = Client()
 
-    def test_outreach_list_page(self):
-        try:
-            response = self.client.get('/outreach/')
-            self.assertIn(response.status_code, [200, 302, 500])
-        except Exception:
-            pass
+    def test_explore_index_page(self):
+        response = self.client.get('/explore/')
+        self.assertEqual(response.status_code, 200)
+
+    def test_arctic_research_topic_page(self):
+        response = self.client.get('/explore/arctic-research/')
+        self.assertEqual(response.status_code, 200)

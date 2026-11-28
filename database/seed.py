@@ -115,7 +115,7 @@ def run_seed():
                 'doi': '10.5067/8S23J02967',
                 'category_id': cat_map.get('arctic-research'),
                 'file_size': '184.2 MB (NetCDF4 / GeoTIFF)',
-                'image': 'img/resources/ds-01-cryosat-ice.jpg',
+                'image': 'images/resources/ds-01-cryosat-ice.jpg',
                 'published_at': '2026-03-28T14:00:00Z',
                 'created_at': '2026-03-28T14:00:00Z'
             },
@@ -128,7 +128,7 @@ def run_seed():
                 'doi': '10.5067/146059G8H847',
                 'category_id': cat_map.get('arctic-research'),
                 'file_size': '92.4 MB (HDF5 / NetCDF)',
-                'image': 'img/resources/ds-02-greenland-glacier.jpg',
+                'image': 'images/resources/ds-02-greenland-glacier.jpg',
                 'published_at': '2026-02-20T10:00:00Z',
                 'created_at': '2026-02-20T10:00:00Z'
             },
@@ -141,7 +141,7 @@ def run_seed():
                 'doi': '10.1594/PANGAEA.931215',
                 'category_id': cat_map.get('arctic-research'),
                 'file_size': '148.6 MB (ASCII / NetCDF)',
-                'image': 'img/resources/ds-03-mosaic-ctd.jpg',
+                'image': 'images/resources/ds-03-mosaic-ctd.jpg',
                 'published_at': '2025-11-14T08:30:00Z',
                 'created_at': '2025-11-14T08:30:00Z'
             },
@@ -154,7 +154,7 @@ def run_seed():
                 'doi': '10.5067/CALM-GTNP-2025',
                 'category_id': cat_map.get('arctic-research'),
                 'file_size': '68.3 MB (CSV / GeoPackage)',
-                'image': 'img/resources/ds-04-permafrost-borehole.jpg',
+                'image': 'images/resources/ds-04-permafrost-borehole.jpg',
                 'published_at': '2025-08-19T12:00:00Z',
                 'created_at': '2025-08-19T12:00:00Z'
             },
@@ -167,7 +167,7 @@ def run_seed():
                 'doi': '10.3334/ORNLDAAC/1842',
                 'category_id': cat_map.get('arctic-research'),
                 'file_size': '312.0 MB (GeoTIFF / Cloud-Optimized)',
-                'image': 'img/resources/ds-05-arctic-vegetation.jpg',
+                'image': 'images/resources/ds-05-arctic-vegetation.jpg',
                 'published_at': '2025-05-10T15:45:00Z',
                 'created_at': '2025-05-10T15:45:00Z'
             },
@@ -180,7 +180,7 @@ def run_seed():
                 'doi': '10.5067/BG-FWC-2025',
                 'category_id': cat_map.get('arctic-research'),
                 'file_size': '115.4 MB (NetCDF4 / CSV)',
-                'image': 'img/resources/ds-06-beaufort-gyre.jpg',
+                'image': 'images/resources/ds-06-beaufort-gyre.jpg',
                 'published_at': '2025-03-05T09:15:00Z',
                 'created_at': '2025-03-05T09:15:00Z'
             },
@@ -193,7 +193,7 @@ def run_seed():
                 'doi': '10.1594/PANGAEA.942110',
                 'category_id': cat_map.get('arctic-research'),
                 'file_size': '74.8 MB (NetCDF / ASCII)',
-                'image': 'img/resources/ds-07-radiosonde-sounding.jpg',
+                'image': 'images/resources/ds-07-radiosonde-sounding.jpg',
                 'published_at': '2025-01-18T14:00:00Z',
                 'created_at': '2025-01-18T14:00:00Z'
             },
@@ -210,7 +210,7 @@ def run_seed():
                 'doi': '10.1088/1748-9326/ad2891',
                 'category_id': cat_map.get('arctic-research'),
                 'file_size': '12.6 MB (PDF + GIS Layers)',
-                'image': 'img/resources/pr-01-methane-flux.jpg',
+                'image': 'images/resources/pr-01-methane-flux.jpg',
                 'published_at': '2026-03-11T09:00:00Z',
                 'created_at': '2026-03-11T09:00:00Z'
             },
@@ -223,7 +223,7 @@ def run_seed():
                 'doi': '10.1038/s41558-022-01539-7',
                 'category_id': cat_map.get('arctic-research'),
                 'file_size': '4.8 MB (PDF)',
-                'image': 'img/resources/pr-02-polar-vortex.jpg',
+                'image': 'images/resources/pr-02-polar-vortex.jpg',
                 'published_at': '2026-01-18T10:00:00Z',
                 'created_at': '2026-01-18T10:00:00Z'
             },
@@ -236,7 +236,7 @@ def run_seed():
                 'doi': '10.1029/2023JC020412',
                 'category_id': cat_map.get('arctic-research'),
                 'file_size': '6.4 MB (PDF)',
-                'image': 'img/resources/pr-03-atlantic-water.jpg',
+                'image': 'images/resources/pr-03-atlantic-water.jpg',
                 'published_at': '2025-10-04T11:15:00Z',
                 'created_at': '2025-10-04T11:15:00Z'
             },
@@ -249,7 +249,7 @@ def run_seed():
                 'doi': '10.1111/gcb.16854',
                 'category_id': cat_map.get('arctic-research'),
                 'file_size': '8.2 MB (PDF)',
-                'image': 'img/resources/pr-04-polar-bear-seaice.jpg',
+                'image': 'images/resources/pr-04-polar-bear-seaice.jpg',
                 'published_at': '2025-07-22T14:20:00Z',
                 'created_at': '2025-07-22T14:20:00Z'
             },
@@ -262,7 +262,7 @@ def run_seed():
                 'doi': '10.1038/s41467-023-41289-w',
                 'category_id': cat_map.get('arctic-research'),
                 'file_size': '5.1 MB (PDF)',
-                'image': 'img/resources/pr-05-atmospheric-river.jpg',
+                'image': 'images/resources/pr-05-atmospheric-river.jpg',
                 'published_at': '2025-04-02T09:40:00Z',
                 'created_at': '2025-04-02T09:40:00Z'
             },
@@ -275,7 +275,7 @@ def run_seed():
                 'doi': '10.1038/s41561-024-01388-z',
                 'category_id': cat_map.get('arctic-research'),
                 'file_size': '9.7 MB (PDF)',
-                'image': 'img/resources/pr-06-subsea-methane.jpg',
+                'image': 'images/resources/pr-06-subsea-methane.jpg',
                 'published_at': '2024-12-14T11:00:00Z',
                 'created_at': '2024-12-14T11:00:00Z'
             },
@@ -288,7 +288,7 @@ def run_seed():
                 'doi': '10.5194/tc-18-2195-2024',
                 'category_id': cat_map.get('arctic-research'),
                 'file_size': '7.3 MB (PDF)',
-                'image': 'img/resources/pr-07-snow-stratigraphy.jpg',
+                'image': 'images/resources/pr-07-snow-stratigraphy.jpg',
                 'published_at': '2024-09-08T15:30:00Z',
                 'created_at': '2024-09-08T15:30:00Z'
             },
@@ -305,7 +305,7 @@ def run_seed():
                 'doi': '10.25923/7949-a035',
                 'category_id': cat_map.get('arctic-research'),
                 'file_size': '8.4 MB (PDF)',
-                'image': 'img/resources/rp-01-arctic-climate.jpg',
+                'image': 'images/resources/rp-01-arctic-climate.jpg',
                 'published_at': '2025-02-14T11:00:00Z',
                 'created_at': '2025-02-14T11:00:00Z'
             },
@@ -318,7 +318,7 @@ def run_seed():
                 'doi': '10.5281/zenodo.7821940',
                 'category_id': cat_map.get('arctic-research'),
                 'file_size': '16.5 MB (PDF)',
-                'image': 'img/resources/rp-02-ocean-acidification.jpg',
+                'image': 'images/resources/rp-02-ocean-acidification.jpg',
                 'published_at': '2025-09-30T13:30:00Z',
                 'created_at': '2025-09-30T13:30:00Z'
             },
@@ -331,7 +331,7 @@ def run_seed():
                 'doi': '10.6027/Nord2024-001',
                 'category_id': cat_map.get('arctic-research'),
                 'file_size': '19.2 MB (PDF)',
-                'image': 'img/resources/rp-03-arctic-settlement.jpg',
+                'image': 'images/resources/rp-03-arctic-settlement.jpg',
                 'published_at': '2025-06-18T10:15:00Z',
                 'created_at': '2025-06-18T10:15:00Z'
             },
@@ -344,7 +344,7 @@ def run_seed():
                 'doi': '10.25607/OBP-1845',
                 'category_id': cat_map.get('arctic-research'),
                 'file_size': '22.1 MB (PDF)',
-                'image': 'img/resources/rp-04-muskoxen-biodiversity.jpg',
+                'image': 'images/resources/rp-04-muskoxen-biodiversity.jpg',
                 'published_at': '2025-03-12T16:00:00Z',
                 'created_at': '2025-03-12T16:00:00Z'
             },
@@ -357,7 +357,7 @@ def run_seed():
                 'doi': '10.5281/zenodo.10048291',
                 'category_id': cat_map.get('arctic-research'),
                 'file_size': '11.7 MB (PDF)',
-                'image': 'img/resources/rp-05-arctic-shipping.jpg',
+                'image': 'images/resources/rp-05-arctic-shipping.jpg',
                 'published_at': '2025-01-29T11:45:00Z',
                 'created_at': '2025-01-29T11:45:00Z'
             },
@@ -370,7 +370,7 @@ def run_seed():
                 'doi': '10.5281/zenodo.8923410',
                 'category_id': cat_map.get('arctic-research'),
                 'file_size': '14.3 MB (PDF)',
-                'image': 'img/resources/rp-06-wildfire-black-carbon.jpg',
+                'image': 'images/resources/rp-06-wildfire-black-carbon.jpg',
                 'published_at': '2024-11-05T08:30:00Z',
                 'created_at': '2024-11-05T08:30:00Z'
             },
@@ -383,7 +383,7 @@ def run_seed():
                 'doi': '10.5281/zenodo.10428711',
                 'category_id': cat_map.get('arctic-research'),
                 'file_size': '13.8 MB (PDF)',
-                'image': 'img/resources/rp-07-polar-emergency.jpg',
+                'image': 'images/resources/rp-07-polar-emergency.jpg',
                 'published_at': '2024-08-22T14:10:00Z',
                 'created_at': '2024-08-22T14:10:00Z'
             },
@@ -400,7 +400,7 @@ def run_seed():
                 'doi': '10.2312/interact.2024.002',
                 'category_id': cat_map.get('arctic-research'),
                 'file_size': '5.2 MB (PDF)',
-                'image': 'img/resources/fg-01-polar-fieldwork.jpg',
+                'image': 'images/resources/fg-01-polar-fieldwork.jpg',
                 'published_at': '2024-11-20T10:00:00Z',
                 'created_at': '2024-11-20T10:00:00Z'
             },
@@ -413,7 +413,7 @@ def run_seed():
                 'doi': '10.5194/tc-16-3245-2022',
                 'category_id': cat_map.get('arctic-research'),
                 'file_size': '7.9 MB (PDF Guide)',
-                'image': 'img/resources/fg-02-permafrost-soil-core.jpg',
+                'image': 'images/resources/fg-02-permafrost-soil-core.jpg',
                 'published_at': '2024-10-15T09:00:00Z',
                 'created_at': '2024-10-15T09:00:00Z'
             },
@@ -426,7 +426,7 @@ def run_seed():
                 'doi': '10.21236/ADA628104',
                 'category_id': cat_map.get('arctic-research'),
                 'file_size': '6.3 MB (PDF)',
-                'image': 'img/resources/fg-03-albedo-radiation.jpg',
+                'image': 'images/resources/fg-03-albedo-radiation.jpg',
                 'published_at': '2024-06-25T13:20:00Z',
                 'created_at': '2024-06-25T13:20:00Z'
             },
@@ -439,7 +439,7 @@ def run_seed():
                 'doi': '10.5281/zenodo.6948201',
                 'category_id': cat_map.get('arctic-research'),
                 'file_size': '4.5 MB (Field Pocket Guide)',
-                'image': 'img/resources/fg-04-glacier-safety.jpg',
+                'image': 'images/resources/fg-04-glacier-safety.jpg',
                 'published_at': '2024-04-10T08:00:00Z',
                 'created_at': '2024-04-10T08:00:00Z'
             },
@@ -452,7 +452,7 @@ def run_seed():
                 'doi': '10.12705/afn.2023.01',
                 'category_id': cat_map.get('arctic-research'),
                 'file_size': '5.8 MB (PDF + Checklist)',
-                'image': 'img/resources/fg-05-botanical-herbarium.jpg',
+                'image': 'images/resources/fg-05-botanical-herbarium.jpg',
                 'published_at': '2024-02-17T11:30:00Z',
                 'created_at': '2024-02-17T11:30:00Z'
             },
@@ -465,7 +465,7 @@ def run_seed():
                 'doi': '10.21236/ADA591204',
                 'category_id': cat_map.get('arctic-research'),
                 'file_size': '6.1 MB (PDF Manual)',
-                'image': 'img/resources/fg-06-snow-swe-coring.jpg',
+                'image': 'images/resources/fg-06-snow-swe-coring.jpg',
                 'published_at': '2023-11-19T09:00:00Z',
                 'created_at': '2023-11-19T09:00:00Z'
             },
@@ -478,7 +478,7 @@ def run_seed():
                 'doi': '10.25607/OBP-1922',
                 'category_id': cat_map.get('arctic-research'),
                 'file_size': '8.5 MB (Illustrated Field Manual)',
-                'image': 'img/resources/fg-07-zodiac-ice-boat.jpg',
+                'image': 'images/resources/fg-07-zodiac-ice-boat.jpg',
                 'published_at': '2023-08-14T13:45:00Z',
                 'created_at': '2023-08-14T13:45:00Z'
             }

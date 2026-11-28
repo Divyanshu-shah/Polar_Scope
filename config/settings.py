@@ -85,7 +85,6 @@ DATABASES = {}
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
-    ('img', BASE_DIR / 'static' / 'images'),
 ]
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 

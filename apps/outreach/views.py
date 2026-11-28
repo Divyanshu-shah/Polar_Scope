@@ -16,7 +16,7 @@ TOPICS = [
         'slug': 'arctic-research',
         'name': 'Arctic Research',
         'icon': 'compass',
-        'image': 'img/topic-arctic-research.jpg',
+        'image': 'images/topic-arctic-research.jpg',
         'resources_count': '420+ resources',
         'disciplines': ['all', 'oceans-ice', 'earth-climate'],
         'description': 'Exploring the Arctic region — sea ice dynamics, permafrost studies, indigenous communities, and circumpolar ecosystems.',
@@ -25,7 +25,7 @@ TOPICS = [
         'slug': 'antarctic-research',
         'name': 'Antarctic Research',
         'icon': 'mountain',
-        'image': 'img/topic-antarctic-research.jpg',
+        'image': 'images/topic-antarctic-research.jpg',
         'resources_count': '380+ resources',
         'disciplines': ['all', 'expeditions', 'earth-climate'],
         'description': 'Scientific investigation of the Antarctic continent — ice sheet monitoring, subglacial lakes, and international research stations.',
@@ -34,7 +34,7 @@ TOPICS = [
         'slug': 'climate-science',
         'name': 'Climate Science',
         'icon': 'thermometer',
-        'image': 'img/topic-climate-science.jpg',
+        'image': 'images/topic-climate-science.jpg',
         'resources_count': '380+ resources',
         'disciplines': ['all', 'earth-climate'],
         'description': 'Understanding climate change through polar ice records, temperature trends, carbon cycles, and climate modelling.',
@@ -43,7 +43,7 @@ TOPICS = [
         'slug': 'glaciology',
         'name': 'Glaciology',
         'icon': 'snowflake',
-        'image': 'img/topic-glaciology.jpg',
+        'image': 'images/topic-glaciology.jpg',
         'resources_count': '310+ resources',
         'disciplines': ['all', 'oceans-ice', 'earth-climate'],
         'description': 'The study of glaciers and ice sheets — formation, movement, mass balance, and their role in sea level change.',
@@ -52,7 +52,7 @@ TOPICS = [
         'slug': 'polar-oceans',
         'name': 'Polar Oceans',
         'icon': 'waves',
-        'image': 'img/topic-polar-oceans.jpg',
+        'image': 'images/topic-polar-oceans.jpg',
         'resources_count': '460+ resources',
         'disciplines': ['all', 'oceans-ice'],
         'description': 'Oceanographic research in polar waters — thermohaline circulation, sea ice interactions, marine chemistry, and deep-water formation.',
@@ -61,7 +61,7 @@ TOPICS = [
         'slug': 'polar-wildlife',
         'name': 'Polar Wildlife',
         'icon': 'paw-print',
-        'image': 'img/topic-polar-wildlife.jpg',
+        'image': 'images/topic-polar-wildlife.jpg',
         'resources_count': '290+ resources',
         'disciplines': ['all', 'ecosystems'],
         'description': 'Ecology of polar species — population dynamics, adaptation, conservation, and the impact of environmental change.',
@@ -70,7 +70,7 @@ TOPICS = [
         'slug': 'atmospheric-science',
         'name': 'Atmospheric Science',
         'icon': 'cloud-sun',
-        'image': 'img/topic-atmospheric-science.jpg',
+        'image': 'images/topic-atmospheric-science.jpg',
         'resources_count': '270+ resources',
         'disciplines': ['all', 'atmosphere', 'earth-climate'],
         'description': 'Polar atmospheric research — ozone monitoring, aerosol studies, weather patterns, and atmospheric chemistry.',
@@ -79,7 +79,7 @@ TOPICS = [
         'slug': 'scientific-expeditions',
         'name': 'Scientific Expeditions',
         'icon': 'flag',
-        'image': 'img/topic-expeditions.jpg',
+        'image': 'images/topic-expeditions.jpg',
         'resources_count': '180+ resources',
         'disciplines': ['all', 'expeditions'],
         'description': 'Field expeditions and research campaigns — logistics, methodologies, historical expeditions, and modern field science.',
@@ -96,7 +96,7 @@ TOPIC_CONFIGS = {
         'title_prefix': 'Arctic',
         'title_highlight': 'Research',
         'hero_desc': 'A comprehensive look at scientific research, natural systems, and ongoing exploration in the Arctic region.',
-        'hero_image': 'img/topic-arctic-research.jpg',
+        'hero_image': 'images/topic-arctic-research.jpg',
         'about_heading': 'About Arctic Research',
         'about_text': 'Arctic Research is the scientific study of the Arctic region—its climate, ice, land, oceans, ecosystems, and the rapid changes occurring due to global warming. It helps us understand how the Arctic works, monitor environmental changes, and predict their impact on the planet\'s climate, sea levels, and biodiversity.',
         'glance_metrics': [
@@ -129,7 +129,7 @@ TOPIC_CONFIGS = {
         'title_prefix': 'Antarctic',
         'title_highlight': 'Research',
         'hero_desc': 'Scientific investigation of the southernmost continent — continental ice sheets, subglacial lakes, and international research outposts.',
-        'hero_image': 'img/topic-antarctic-research.jpg',
+        'hero_image': 'images/topic-antarctic-research.jpg',
         'about_heading': 'About Antarctic Research',
         'about_text': 'Antarctic Research focuses on Earth\'s most isolated and coldest continent. Governed by the international Antarctic Treaty as a preserve for peace and science, research here reveals Earth\'s geological past, monitors monumental ice sheets containing 90% of global ice, and provides a pristine baseline for cosmic observation and environmental monitoring.',
         'glance_metrics': [
@@ -162,7 +162,7 @@ TOPIC_CONFIGS = {
         'title_prefix': 'Climate',
         'title_highlight': 'Science',
         'hero_desc': 'Deciphering planetary climate mechanisms through polar ice records, atmospheric carbon cycles, radiative forcing, and predictive Earth system modeling.',
-        'hero_image': 'img/topic-climate-science.jpg',
+        'hero_image': 'images/topic-climate-science.jpg',
         'about_heading': 'About Climate Science',
         'about_text': 'Climate Science in polar regions provides the definitive foundation for understanding global warming. Because polar regions exhibit amplified sensitivity to greenhouse forcing, ice cores drilled kilometers deep into the cryosphere capture ancient atmosphere samples spanning 800,000 years, helping scientists quantify feedback loops and project future planetary trajectories.',
         'glance_metrics': [
@@ -195,7 +195,7 @@ TOPIC_CONFIGS = {
         'title_prefix': 'Glacier & Ice',
         'title_highlight': 'Glaciology',
         'hero_desc': 'The physics, mechanics, and evolution of glaciers, ice sheets, and frozen waterways shaping planetary hydrology and landscape morphology.',
-        'hero_image': 'img/topic-glaciology.jpg',
+        'hero_image': 'images/topic-glaciology.jpg',
         'about_heading': 'About Glaciology',
         'about_text': 'Glaciology investigates the creation, movement, thermodynamics, and mass balance of ice formations worldwide. From alpine valley glaciers to kilometer-thick polar ice sheets, glaciologists utilize radar sounding, satellite gravimetry, and numerical ice-flow models to predict how ice responds to oceanic warming and atmospheric thermal stress.',
         'glance_metrics': [
@@ -228,7 +228,7 @@ TOPIC_CONFIGS = {
         'title_prefix': 'Polar',
         'title_highlight': 'Oceans',
         'hero_desc': 'Physical oceanography and marine chemistry in the Arctic Ocean and Southern Ocean — driving thermohaline circulation and global climate equilibrium.',
-        'hero_image': 'img/topic-polar-oceans.jpg',
+        'hero_image': 'images/topic-polar-oceans.jpg',
         'about_heading': 'About Polar Oceans',
         'about_text': 'Polar Oceans are the primary engines of the global thermohaline conveyor belt. In these freezing, turbulent waters, dense cold and saline water forms beneath sea ice, descending into the deep ocean abyss to drive circulation worldwide. These nutrient-dense waters also absorb immense quantities of atmospheric carbon dioxide and heat.',
         'glance_metrics': [
@@ -261,7 +261,7 @@ TOPIC_CONFIGS = {
         'title_prefix': 'Polar',
         'title_highlight': 'Wildlife',
         'hero_desc': 'The behavioral ecology, genetic adaptations, and trophic interactions of flora and fauna thriving across extreme high-latitude biomes.',
-        'hero_image': 'img/topic-polar-wildlife.jpg',
+        'hero_image': 'images/topic-polar-wildlife.jpg',
         'about_heading': 'About Polar Wildlife',
         'about_text': 'Polar Wildlife research explores the marvel of biological survival in sub-zero environments. From marine megafauna such as polar bears, belugas, and leopard seals to microscopic tardigrades and krill swarms, polar biologists study antifreeze glycoproteins, physiological insulation, and the cascading impacts of disappearing sea-ice habitat on species survival.',
         'glance_metrics': [
@@ -294,7 +294,7 @@ TOPIC_CONFIGS = {
         'title_prefix': 'Atmospheric',
         'title_highlight': 'Science',
         'hero_desc': 'Probing the chemistry, dynamics, and space weather interactions within polar tropospheric, stratospheric, and ionospheric boundaries.',
-        'hero_image': 'img/topic-atmospheric-science.jpg',
+        'hero_image': 'images/topic-atmospheric-science.jpg',
         'about_heading': 'About Atmospheric Science',
         'about_text': 'Polar Atmospheric Science examines the unique interactions occurring at Earth\'s magnetic and geographic poles. Researchers monitor the stratospheric ozone layer, observe polar mesospheric clouds at the edge of space, study polar vortex oscillations driving mid-latitude cold snaps, and track solar wind particles generating auroral displays.',
         'glance_metrics': [
@@ -327,7 +327,7 @@ TOPIC_CONFIGS = {
         'title_prefix': 'Scientific',
         'title_highlight': 'Expeditions',
         'hero_desc': 'The operational logistics, engineering innovation, and field methodologies powering remote exploration across Earth\'s harshest frontiers.',
-        'hero_image': 'img/topic-expeditions.jpg',
+        'hero_image': 'images/topic-expeditions.jpg',
         'about_heading': 'About Scientific Expeditions',
         'about_text': 'Scientific Expeditions bring scientists and specialized instruments directly into extreme polar environments. Using nuclear and diesel icebreakers, ski-equipped aircraft, automated underwater submersibles, and year-round research stations, modern expeditions combine the legacy of polar pioneers with cutting-edge robotic instrumentation.',
         'glance_metrics': [
@@ -369,13 +369,13 @@ def explore_index(request):
 def _format_resources(resources):
     """Format resources with display badges, dates, file sizes, and images."""
     default_images = [
-        'img/news-iceberg.jpg',
-        'img/station-rothera.jpg',
-        'img/pub-polar-bears.jpg',
-        'img/station-ny-alesund.jpg',
-        'img/news-glacier.jpg',
-        'img/pub-weddell-sea.jpg',
-        'img/topic-arctic-research.jpg',
+        'images/news-iceberg.jpg',
+        'images/station-rothera.jpg',
+        'images/pub-polar-bears.jpg',
+        'images/station-ny-alesund.jpg',
+        'images/news-glacier.jpg',
+        'images/pub-weddell-sea.jpg',
+        'images/topic-arctic-research.jpg',
     ]
     formatted = []
     for idx, r in enumerate(resources):
@@ -434,7 +434,7 @@ REAL_ARCTIC_RESOURCES = [
         'status': 'published',
         'doi': '10.5067/8S23J02967',
         'file_size': '184.2 MB (NetCDF4 / GeoTIFF)',
-        'image': 'img/resources/ds-01-cryosat-ice.jpg',
+        'image': 'images/resources/ds-01-cryosat-ice.jpg',
         'published_at': '2026-03-28T14:00:00Z',
     },
     {
@@ -446,7 +446,7 @@ REAL_ARCTIC_RESOURCES = [
         'status': 'published',
         'doi': '10.5067/146059G8H847',
         'file_size': '92.4 MB (HDF5 / NetCDF)',
-        'image': 'img/resources/ds-02-greenland-glacier.jpg',
+        'image': 'images/resources/ds-02-greenland-glacier.jpg',
         'published_at': '2026-02-20T10:00:00Z',
     },
     {
@@ -458,7 +458,7 @@ REAL_ARCTIC_RESOURCES = [
         'status': 'published',
         'doi': '10.1594/PANGAEA.931215',
         'file_size': '148.6 MB (ASCII / NetCDF)',
-        'image': 'img/resources/ds-03-mosaic-ctd.jpg',
+        'image': 'images/resources/ds-03-mosaic-ctd.jpg',
         'published_at': '2025-11-14T08:30:00Z',
     },
     {
@@ -470,7 +470,7 @@ REAL_ARCTIC_RESOURCES = [
         'status': 'published',
         'doi': '10.5067/CALM-GTNP-2025',
         'file_size': '68.3 MB (CSV / GeoPackage)',
-        'image': 'img/resources/ds-04-permafrost-borehole.jpg',
+        'image': 'images/resources/ds-04-permafrost-borehole.jpg',
         'published_at': '2025-08-19T12:00:00Z',
     },
     {
@@ -482,7 +482,7 @@ REAL_ARCTIC_RESOURCES = [
         'status': 'published',
         'doi': '10.3334/ORNLDAAC/1842',
         'file_size': '312.0 MB (GeoTIFF / Cloud-Optimized)',
-        'image': 'img/resources/ds-05-arctic-vegetation.jpg',
+        'image': 'images/resources/ds-05-arctic-vegetation.jpg',
         'published_at': '2025-05-10T15:45:00Z',
     },
     {
@@ -494,7 +494,7 @@ REAL_ARCTIC_RESOURCES = [
         'status': 'published',
         'doi': '10.5067/BG-FWC-2025',
         'file_size': '115.4 MB (NetCDF4 / CSV)',
-        'image': 'img/resources/ds-06-beaufort-gyre.jpg',
+        'image': 'images/resources/ds-06-beaufort-gyre.jpg',
         'published_at': '2025-03-05T09:15:00Z',
     },
     {
@@ -506,7 +506,7 @@ REAL_ARCTIC_RESOURCES = [
         'status': 'published',
         'doi': '10.1594/PANGAEA.942110',
         'file_size': '74.8 MB (NetCDF / ASCII)',
-        'image': 'img/resources/ds-07-radiosonde-sounding.jpg',
+        'image': 'images/resources/ds-07-radiosonde-sounding.jpg',
         'published_at': '2025-01-18T14:00:00Z',
     },
 
@@ -520,7 +520,7 @@ REAL_ARCTIC_RESOURCES = [
         'status': 'published',
         'doi': '10.1088/1748-9326/ad2891',
         'file_size': '12.6 MB (PDF + GIS Layers)',
-        'image': 'img/resources/pr-01-methane-flux.jpg',
+        'image': 'images/resources/pr-01-methane-flux.jpg',
         'published_at': '2026-03-11T09:00:00Z',
     },
     {
@@ -532,7 +532,7 @@ REAL_ARCTIC_RESOURCES = [
         'status': 'published',
         'doi': '10.1038/s41558-022-01539-7',
         'file_size': '4.8 MB (PDF)',
-        'image': 'img/resources/pr-02-polar-vortex.jpg',
+        'image': 'images/resources/pr-02-polar-vortex.jpg',
         'published_at': '2026-01-18T10:00:00Z',
     },
     {
@@ -544,7 +544,7 @@ REAL_ARCTIC_RESOURCES = [
         'status': 'published',
         'doi': '10.1029/2023JC020412',
         'file_size': '6.4 MB (PDF)',
-        'image': 'img/resources/pr-03-atlantic-water.jpg',
+        'image': 'images/resources/pr-03-atlantic-water.jpg',
         'published_at': '2025-10-04T11:15:00Z',
     },
     {
@@ -556,7 +556,7 @@ REAL_ARCTIC_RESOURCES = [
         'status': 'published',
         'doi': '10.1111/gcb.16854',
         'file_size': '8.2 MB (PDF)',
-        'image': 'img/resources/pr-04-polar-bear-seaice.jpg',
+        'image': 'images/resources/pr-04-polar-bear-seaice.jpg',
         'published_at': '2025-07-22T14:20:00Z',
     },
     {
@@ -568,7 +568,7 @@ REAL_ARCTIC_RESOURCES = [
         'status': 'published',
         'doi': '10.1038/s41467-023-41289-w',
         'file_size': '5.1 MB (PDF)',
-        'image': 'img/resources/pr-05-atmospheric-river.jpg',
+        'image': 'images/resources/pr-05-atmospheric-river.jpg',
         'published_at': '2025-04-02T09:40:00Z',
     },
     {
@@ -580,7 +580,7 @@ REAL_ARCTIC_RESOURCES = [
         'status': 'published',
         'doi': '10.1038/s41561-024-01388-z',
         'file_size': '9.7 MB (PDF)',
-        'image': 'img/resources/pr-06-subsea-methane.jpg',
+        'image': 'images/resources/pr-06-subsea-methane.jpg',
         'published_at': '2024-12-14T11:00:00Z',
     },
     {
@@ -592,7 +592,7 @@ REAL_ARCTIC_RESOURCES = [
         'status': 'published',
         'doi': '10.5194/tc-18-2195-2024',
         'file_size': '7.3 MB (PDF)',
-        'image': 'img/resources/pr-07-snow-stratigraphy.jpg',
+        'image': 'images/resources/pr-07-snow-stratigraphy.jpg',
         'published_at': '2024-09-08T15:30:00Z',
     },
 
@@ -606,7 +606,7 @@ REAL_ARCTIC_RESOURCES = [
         'status': 'published',
         'doi': '10.25923/7949-a035',
         'file_size': '8.4 MB (PDF)',
-        'image': 'img/resources/rp-01-arctic-climate.jpg',
+        'image': 'images/resources/rp-01-arctic-climate.jpg',
         'published_at': '2025-02-14T11:00:00Z',
     },
     {
@@ -618,7 +618,7 @@ REAL_ARCTIC_RESOURCES = [
         'status': 'published',
         'doi': '10.5281/zenodo.7821940',
         'file_size': '16.5 MB (PDF)',
-        'image': 'img/resources/rp-02-ocean-acidification.jpg',
+        'image': 'images/resources/rp-02-ocean-acidification.jpg',
         'published_at': '2025-09-30T13:30:00Z',
     },
     {
@@ -630,7 +630,7 @@ REAL_ARCTIC_RESOURCES = [
         'status': 'published',
         'doi': '10.6027/Nord2024-001',
         'file_size': '19.2 MB (PDF)',
-        'image': 'img/resources/rp-03-arctic-settlement.jpg',
+        'image': 'images/resources/rp-03-arctic-settlement.jpg',
         'published_at': '2025-06-18T10:15:00Z',
     },
     {
@@ -642,7 +642,7 @@ REAL_ARCTIC_RESOURCES = [
         'status': 'published',
         'doi': '10.25607/OBP-1845',
         'file_size': '22.1 MB (PDF)',
-        'image': 'img/resources/rp-04-muskoxen-biodiversity.jpg',
+        'image': 'images/resources/rp-04-muskoxen-biodiversity.jpg',
         'published_at': '2025-03-12T16:00:00Z',
     },
     {
@@ -654,7 +654,7 @@ REAL_ARCTIC_RESOURCES = [
         'status': 'published',
         'doi': '10.5281/zenodo.10048291',
         'file_size': '11.7 MB (PDF)',
-        'image': 'img/resources/rp-05-arctic-shipping.jpg',
+        'image': 'images/resources/rp-05-arctic-shipping.jpg',
         'published_at': '2025-01-29T11:45:00Z',
     },
     {
@@ -666,7 +666,7 @@ REAL_ARCTIC_RESOURCES = [
         'status': 'published',
         'doi': '10.5281/zenodo.8923410',
         'file_size': '14.3 MB (PDF)',
-        'image': 'img/resources/rp-06-wildfire-black-carbon.jpg',
+        'image': 'images/resources/rp-06-wildfire-black-carbon.jpg',
         'published_at': '2024-11-05T08:30:00Z',
     },
     {
@@ -678,7 +678,7 @@ REAL_ARCTIC_RESOURCES = [
         'status': 'published',
         'doi': '10.5281/zenodo.10428711',
         'file_size': '13.8 MB (PDF)',
-        'image': 'img/resources/rp-07-polar-emergency.jpg',
+        'image': 'images/resources/rp-07-polar-emergency.jpg',
         'published_at': '2024-08-22T14:10:00Z',
     },
 
@@ -692,7 +692,7 @@ REAL_ARCTIC_RESOURCES = [
         'status': 'published',
         'doi': '10.2312/interact.2024.002',
         'file_size': '5.2 MB (PDF)',
-        'image': 'img/resources/fg-01-polar-fieldwork.jpg',
+        'image': 'images/resources/fg-01-polar-fieldwork.jpg',
         'published_at': '2024-11-20T10:00:00Z',
     },
     {
@@ -704,7 +704,7 @@ REAL_ARCTIC_RESOURCES = [
         'status': 'published',
         'doi': '10.5194/tc-16-3245-2022',
         'file_size': '7.9 MB (PDF Guide)',
-        'image': 'img/resources/fg-02-permafrost-soil-core.jpg',
+        'image': 'images/resources/fg-02-permafrost-soil-core.jpg',
         'published_at': '2024-10-15T09:00:00Z',
     },
     {
@@ -716,7 +716,7 @@ REAL_ARCTIC_RESOURCES = [
         'status': 'published',
         'doi': '10.21236/ADA628104',
         'file_size': '6.3 MB (PDF)',
-        'image': 'img/resources/fg-03-albedo-radiation.jpg',
+        'image': 'images/resources/fg-03-albedo-radiation.jpg',
         'published_at': '2024-06-25T13:20:00Z',
     },
     {
@@ -728,7 +728,7 @@ REAL_ARCTIC_RESOURCES = [
         'status': 'published',
         'doi': '10.5281/zenodo.6948201',
         'file_size': '4.5 MB (Field Pocket Guide)',
-        'image': 'img/resources/fg-04-glacier-safety.jpg',
+        'image': 'images/resources/fg-04-glacier-safety.jpg',
         'published_at': '2024-04-10T08:00:00Z',
     },
     {
@@ -740,7 +740,7 @@ REAL_ARCTIC_RESOURCES = [
         'status': 'published',
         'doi': '10.12705/afn.2023.01',
         'file_size': '5.8 MB (PDF + Checklist)',
-        'image': 'img/resources/fg-05-botanical-herbarium.jpg',
+        'image': 'images/resources/fg-05-botanical-herbarium.jpg',
         'published_at': '2024-02-17T11:30:00Z',
     },
     {
@@ -752,7 +752,7 @@ REAL_ARCTIC_RESOURCES = [
         'status': 'published',
         'doi': '10.21236/ADA591204',
         'file_size': '6.1 MB (PDF Manual)',
-        'image': 'img/resources/fg-06-snow-swe-coring.jpg',
+        'image': 'images/resources/fg-06-snow-swe-coring.jpg',
         'published_at': '2023-11-19T09:00:00Z',
     },
     {
@@ -764,7 +764,7 @@ REAL_ARCTIC_RESOURCES = [
         'status': 'published',
         'doi': '10.25607/OBP-1922',
         'file_size': '8.5 MB (Illustrated Field Manual)',
-        'image': 'img/resources/fg-07-zodiac-ice-boat.jpg',
+        'image': 'images/resources/fg-07-zodiac-ice-boat.jpg',
         'published_at': '2023-08-14T13:45:00Z',
     },
 ]
@@ -835,7 +835,7 @@ def topic_detail(request, slug):
             'title_prefix': topic['name'].split(' ')[0] if ' ' in topic['name'] else topic['name'],
             'title_highlight': topic['name'].split(' ')[1] if ' ' in topic['name'] else 'Science',
             'hero_desc': topic.get('description', ''),
-            'hero_image': topic.get('image', 'img/hero-panorama.png'),
+            'hero_image': topic.get('image', 'images/hero-panorama.png'),
             'about_heading': f"About {topic['name']}",
             'about_text': topic.get('description', ''),
             'glance_metrics': [

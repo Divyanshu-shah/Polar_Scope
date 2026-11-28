@@ -9,8 +9,9 @@ class RepositoryViewsTest(SimpleTestCase):
         self.client = Client()
 
     def test_repository_list_page(self):
-        try:
-            response = self.client.get('/repository/')
-            self.assertIn(response.status_code, [200, 302, 500])
-        except Exception:
-            pass
+        response = self.client.get('/repository/')
+        self.assertEqual(response.status_code, 200)
+
+    def test_repository_search_filter(self):
+        response = self.client.get('/repository/?q=arctic')
+        self.assertEqual(response.status_code, 200)

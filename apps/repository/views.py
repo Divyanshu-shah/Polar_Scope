@@ -73,10 +73,10 @@ def repository_list(request):
         categories = []
 
     default_images = [
-        'img/resources/ds-01-cryosat-ice.jpg',
-        'img/resources/pr-01-methane-flux.jpg',
-        'img/resources/rp-01-arctic-climate.jpg',
-        'img/resources/fg-01-polar-fieldwork.jpg',
+        'images/resources/ds-01-cryosat-ice.jpg',
+        'images/resources/pr-01-methane-flux.jpg',
+        'images/resources/rp-01-arctic-climate.jpg',
+        'images/resources/fg-01-polar-fieldwork.jpg',
     ]
 
     for idx, r in enumerate(resources):
