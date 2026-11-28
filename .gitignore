@@ -30,6 +30,7 @@ static/css/output.css
 
 # Media uploads
 media/uploads/
+media/avatars/
 
 # IDE
 .vscode/
