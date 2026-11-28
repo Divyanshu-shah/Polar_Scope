@@ -415,8 +415,12 @@ def _format_resources(resources):
             item['file_format_display'] = item.get('file_format') or 'PDF'
 
         item['summary'] = item.get('abstract') or item.get('description') or ''
-        if not item.get('image'):
-            item['image'] = default_images[idx % len(default_images)]
+        img = item.get('image') or default_images[idx % len(default_images)]
+        if img.startswith('/static/'):
+            img = img[len('/static/'):]
+        if img.startswith('img/'):
+            img = 'images/' + img[len('img/'):]
+        item['image'] = img
 
         formatted.append(item)
     return formatted
@@ -835,7 +839,7 @@ def topic_detail(request, slug):
             'title_prefix': topic['name'].split(' ')[0] if ' ' in topic['name'] else topic['name'],
             'title_highlight': topic['name'].split(' ')[1] if ' ' in topic['name'] else 'Science',
             'hero_desc': topic.get('description', ''),
-            'hero_image': topic.get('image', 'images/hero-panorama.png'),
+            'hero_image': ('images/' + topic['image'][4:] if topic.get('image', '').startswith('img/') else topic.get('image', 'images/hero-panorama.png')),
             'about_heading': f"About {topic['name']}",
             'about_text': topic.get('description', ''),
             'glance_metrics': [

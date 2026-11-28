@@ -119,9 +119,13 @@ def repository_list(request):
         # Summary / abstract
         r['summary'] = r.get('abstract') or r.get('description') or ''
 
-        # Default image if not set
-        if not r.get('image'):
-            r['image'] = default_images[idx % len(default_images)]
+        # Normalize image path (handle legacy 'img/' or '/static/img/' from DB)
+        img = r.get('image') or default_images[idx % len(default_images)]
+        if img.startswith('/static/'):
+            img = img[len('/static/'):]
+        if img.startswith('img/'):
+            img = 'images/' + img[len('img/'):]
+        r['image'] = img
 
     context = {
         'active_nav': 'repository',
