@@ -6,13 +6,13 @@ from django.conf.urls.static import static
 from django.urls import path, include
 
 urlpatterns = [
-    path('', include('core.urls')),
-    path('accounts/', include('accounts.urls')),
-    path('repository/', include('repository.urls')),
-    path('explore/', include('outreach.urls')),
-    path('media-archive/', include('media_gallery.urls')),
-    path('news/', include('news.urls')),
-    path('dashboard/', include('dashboard.urls')),
+    path('', include('apps.core.urls')),
+    path('accounts/', include('apps.accounts.urls')),
+    path('repository/', include('apps.repository.urls')),
+    path('explore/', include('apps.outreach.urls')),
+    path('media-archive/', include('apps.media_gallery.urls')),
+    path('news/', include('apps.news.urls')),
+    path('dashboard/', include('apps.dashboard.urls')),
 ]
 
 if settings.DEBUG:

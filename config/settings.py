@@ -5,10 +5,14 @@ MongoDB-only configuration. No SQLite, no relational database.
 All auth, sessions, and content stored in MongoDB via PyMongo.
 """
 import os
+import sys
 from pathlib import Path
 from decouple import config, Csv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Add apps/ directory to sys.path for clean imports
+sys.path.insert(0, str(BASE_DIR / 'apps'))
 
 # -----------------------------------------------------------------
 # Security
@@ -30,14 +34,14 @@ INSTALLED_APPS = [
     # Django core — only the parts that don't require a relational DB
     'django.contrib.staticfiles',
     'django.contrib.humanize',
-    # Project apps
-    'core',
-    'accounts',
-    'repository',
-    'outreach',
-    'media_gallery',
-    'news',
-    'dashboard',
+    # Project apps (inside apps/)
+    'apps.core',
+    'apps.accounts',
+    'apps.repository',
+    'apps.outreach',
+    'apps.media_gallery',
+    'apps.news',
+    'apps.dashboard',
 ]
 
 MIDDLEWARE = [
@@ -46,7 +50,7 @@ MIDDLEWARE = [
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     # Custom MongoDB session middleware — loaded after CSRF
-    'accounts.middleware.MongoSessionMiddleware',
+    'apps.accounts.middleware.MongoSessionMiddleware',
 ]
 
 ROOT_URLCONF = 'config.urls'
@@ -62,7 +66,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.template.context_processors.static',
                 'django.template.context_processors.media',
-                'core.context_processors.global_context',
+                'apps.core.context_processors.global_context',
             ],
         },
     },
@@ -79,7 +83,10 @@ DATABASES = {}
 # Static files
 # -----------------------------------------------------------------
 STATIC_URL = '/static/'
-STATICFILES_DIRS = [BASE_DIR / 'static']
+STATICFILES_DIRS = [
+    BASE_DIR / 'static',
+    ('img', BASE_DIR / 'static' / 'images'),
+]
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # -----------------------------------------------------------------
