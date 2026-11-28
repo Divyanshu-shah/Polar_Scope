@@ -182,31 +182,42 @@ def profile_view(request):
     except Exception:
         context['bookmark_count'] = 0
 
-    # Normalized metadata for pixel-perfect admin profile display
+    # Dynamic timestamps based on real user data or current time
+    from datetime import datetime, timezone
+    now_dt = datetime.now(timezone.utc)
+
     created_at = user.get('created_at')
-    joined_date_str = "Oct. 27, 2026"
-    joined_time_str = "8:15 p.m."
-    if created_at:
+    if not created_at:
+        created_at = now_dt
+    elif isinstance(created_at, str):
         try:
-            if hasattr(created_at, 'strftime'):
-                joined_date_str = created_at.strftime("%b. %d, %Y")
-                joined_time_str = created_at.strftime("%I:%M %p").lstrip('0').lower()
-            else:
-                joined_date_str = str(created_at).split(' ')[0]
+            created_at = datetime.fromisoformat(created_at.replace('Z', '+00:00'))
         except Exception:
-            pass
+            created_at = now_dt
+
+    try:
+        joined_date_str = created_at.strftime("%b. %d, %Y")
+        joined_time_str = created_at.strftime("%I:%M %p").lstrip('0').lower()
+    except Exception:
+        joined_date_str = now_dt.strftime("%b. %d, %Y")
+        joined_time_str = now_dt.strftime("%I:%M %p").lstrip('0').lower()
     joined_full_str = f"{joined_date_str}, {joined_time_str}"
 
     last_login_raw = user.get('last_login')
-    last_login_str = "Oct. 25, 2026, 1:21 p.m."
-    if last_login_raw:
+    if not last_login_raw:
+        last_login_raw = now_dt
+    elif isinstance(last_login_raw, str):
         try:
-            if hasattr(last_login_raw, 'strftime'):
-                last_login_str = f"{last_login_raw.strftime('%b. %d, %Y')}, {last_login_raw.strftime('%I:%M %p').lstrip('0').lower()}"
-            else:
-                last_login_str = str(last_login_raw)
+            last_login_raw = datetime.fromisoformat(last_login_raw.replace('Z', '+00:00'))
         except Exception:
-            pass
+            last_login_raw = now_dt
+
+    try:
+        last_login_date = last_login_raw.strftime("%b. %d, %Y")
+        last_login_time = last_login_raw.strftime("%I:%M %p").lstrip('0').lower()
+        last_login_str = f"{last_login_date}, {last_login_time}"
+    except Exception:
+        last_login_str = f"{now_dt.strftime('%b. %d, %Y')}, {now_dt.strftime('%I:%M %p').lstrip('0').lower()}"
 
     role = user.get('role', 'user')
     is_admin = (role == 'admin')

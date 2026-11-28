@@ -59,6 +59,12 @@ class UserRepository(BaseRepository):
         """Return user doc if credentials (email or username) are valid, else None."""
         user = cls.find_by_identifier(identifier)
         if user and user.get('is_active') and cls.check_password(password, user['password_hash']):
+            # Update last_login timestamp
+            try:
+                cls.update_by_id(user['_id'], {'last_login': now_utc()})
+                user['last_login'] = now_utc()
+            except Exception:
+                pass
             return user
         return None
 
