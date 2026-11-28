@@ -5,103 +5,147 @@
 {% block meta_description %}Get in touch with the Polar Scope science coordination team for general inquiries, research collaborations, technical support, and feedback.{% endblock %}
 
 {% block content %}
-<div class="py-12 sm:py-16 md:py-20 px-4 sm:px-6">
-  <div class="max-w-wide mx-auto">
+<style>
+  .contact-layout-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  @media (min-width: 900px) {
+    .contact-layout-grid {
+      grid-template-columns: 5fr 7fr;
+      gap: 2.5rem;
+    }
+  }
+  .contact-field-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  @media (min-width: 640px) {
+    .contact-field-row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
 
-    <!-- Top Section Header -->
-    <div class="max-w-2xl mb-12 sm:mb-16">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-900/50 text-accent text-xs font-semibold uppercase tracking-wider mb-4">
+<!-- 1. Hero Banner with Polar Panorama -->
+<section class="relative isolate min-h-[20rem] sm:min-h-[24rem] overflow-hidden bg-slate-950 flex items-center border-b border-border">
+  <img src="{% static 'images/image.png' %}" alt="Polar research outpost"
+    class="absolute inset-0 h-full w-full object-cover object-[50%_40%] brightness-95">
+  <div class="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/80 to-slate-900/40"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></div>
+
+  <div class="relative mx-auto w-full max-w-wide px-4 sm:px-6 py-12 sm:py-16">
+    <div class="max-w-2xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-cyan-300 text-xs font-semibold uppercase tracking-wider mb-4 backdrop-blur-sm">
         <i data-lucide="radio" class="w-3.5 h-3.5"></i>
         <span>Station Communications</span>
       </div>
-      <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-heading tracking-tight">
+      <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-tight">
         Contact Polar Scope
       </h1>
-      <p class="text-secondary text-sm sm:text-base mt-3 leading-relaxed">
+      <p class="mt-3.5 max-w-xl text-sm sm:text-base text-slate-200 leading-relaxed">
         Connect with our science team, report telemetry issues, or propose cross-institution research collaborations across Arctic and Antarctic disciplines.
       </p>
     </div>
+  </div>
+</section>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+<!-- 2. Main Content Container -->
+<div class="bg-paper py-10 sm:py-14 md:py-16">
+  <div class="max-w-wide mx-auto px-4 sm:px-6">
 
-      <!-- Left Column: Information Cards & Operational Outposts (5 cols) -->
-      <div class="lg:col-span-5 space-y-6">
+    <div class="contact-layout-grid">
 
-        <!-- Card 1: Official Inquiries & Communication Channels -->
-        <div class="card p-6 sm:p-7 rounded-2xl shadow-xs border border-border">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-accent flex items-center gap-2 mb-4">
+      <!-- Left Column: Station Channels & Outposts -->
+      <div class="space-y-6">
+
+        <!-- Communication Inlets Card -->
+        <div class="card p-6 rounded-2xl shadow-xs border border-border">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-accent flex items-center gap-2 mb-5">
             <i data-lucide="mail" class="w-4 h-4"></i>
             <span>Communication Inlets</span>
           </h2>
+
           <div class="space-y-4 text-xs sm:text-sm">
             <div class="flex items-start gap-3">
-              <div class="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-accent flex items-center justify-center shrink-0 mt-0.5">
+              <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-accent flex items-center justify-center shrink-0">
                 <i data-lucide="send" class="w-4 h-4"></i>
               </div>
               <div>
                 <span class="text-tertiary text-xs block">General Inquiries</span>
-                <span class="text-heading font-medium font-mono text-xs sm:text-sm">admin@polarportal.org</span>
+                <a href="mailto:admin@polarportal.org" class="text-heading font-medium font-mono hover:text-accent transition">admin@polarportal.org</a>
               </div>
             </div>
 
             <div class="flex items-start gap-3">
-              <div class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+              <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                 <i data-lucide="git-pull-request" class="w-4 h-4"></i>
               </div>
               <div>
                 <span class="text-tertiary text-xs block">Research Collaboration</span>
-                <span class="text-heading font-medium font-mono text-xs sm:text-sm">scientist@polarportal.org</span>
+                <a href="mailto:scientist@polarportal.org" class="text-heading font-medium font-mono hover:text-accent transition">scientist@polarportal.org</a>
               </div>
             </div>
 
             <div class="flex items-start gap-3">
-              <div class="w-8 h-8 rounded-lg bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0 mt-0.5">
+              <div class="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
                 <i data-lucide="shield-check" class="w-4 h-4"></i>
               </div>
               <div>
-                <span class="text-tertiary text-xs block">Administration & Data Control</span>
-                <span class="text-heading font-medium font-mono text-xs sm:text-sm">admin@polarscope.org</span>
+                <span class="text-tertiary text-xs block">Administration & Registry</span>
+                <a href="mailto:admin@polarscope.org" class="text-heading font-medium font-mono hover:text-accent transition">admin@polarscope.org</a>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Card 2: Field Observatories & Telemetry Hubs -->
-        <div class="card p-6 sm:p-7 rounded-2xl shadow-xs border border-border">
+        <!-- Primary Field Outposts -->
+        <div class="card p-6 rounded-2xl shadow-xs border border-border">
           <h2 class="text-xs font-bold uppercase tracking-wider text-secondary flex items-center gap-2 mb-4">
             <i data-lucide="map-pin" class="w-4 h-4 text-accent"></i>
             <span>Primary Science Stations</span>
           </h2>
           <div class="space-y-3.5 text-xs text-secondary leading-relaxed">
             <div class="border-b border-border/60 pb-3">
-              <span class="font-bold text-heading text-xs block">Ny-Ålesund Atmospheric Outpost</span>
-              <span>78°55'N, 11°56'E · Kongsfjorden, Spitsbergen, Svalbard</span>
+              <span class="font-bold text-heading text-xs block mb-0.5">Ny-Ålesund Atmospheric Outpost</span>
+              <span class="font-mono text-[11px] text-tertiary block">78°55'N, 11°56'E</span>
+              <span>Kongsfjorden, Spitsbergen, Svalbard</span>
             </div>
             <div class="border-b border-border/60 pb-3">
-              <span class="font-bold text-heading text-xs block">McMurdo Station Logistics Facility</span>
-              <span>77°50'S, 166°40'E · Ross Island, Antarctica</span>
+              <span class="font-bold text-heading text-xs block mb-0.5">McMurdo Station Logistics Facility</span>
+              <span class="font-mono text-[11px] text-tertiary block">77°50'S, 166°40'E</span>
+              <span>Ross Island, Antarctica</span>
             </div>
             <div>
-              <span class="font-bold text-heading text-xs block">Summit Environmental Observatory</span>
-              <span>72°34'N, 38°27'W · Greenland Ice Sheet Central Dome</span>
+              <span class="font-bold text-heading text-xs block mb-0.5">Summit Environmental Observatory</span>
+              <span class="font-mono text-[11px] text-tertiary block">72°34'N, 38°27'W</span>
+              <span>Central Greenland Ice Sheet Dome</span>
             </div>
           </div>
         </div>
 
-        <!-- Card 3: Notice & Response SLA -->
-        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-border/80 flex items-start gap-3.5 text-xs text-secondary">
+        <!-- Protocol Note -->
+        <div class="p-5 rounded-2xl bg-cream dark:bg-slate-900 border border-border text-xs text-secondary flex items-start gap-3">
           <i data-lucide="clock" class="w-4 h-4 text-accent shrink-0 mt-0.5"></i>
           <div>
-            <span class="font-semibold text-heading block mb-0.5">Operational Response Protocol</span>
+            <span class="font-semibold text-heading block mb-1">Operational Response Protocol</span>
             <span>Due to rotating high-latitude field shifts, queries are typically reviewed within 24–48 business hours by the on-duty science coordinator.</span>
           </div>
         </div>
 
       </div>
 
-      <!-- Right Column: Interactive Contact Form (7 cols) -->
-      <div class="lg:col-span-7">
+      <!-- Right Column: Interactive Contact Form -->
+      <div>
         <div class="card p-6 sm:p-8 md:p-10 rounded-2xl shadow-sm border border-border">
+
+          <div class="mb-6 pb-4 border-b border-border/60">
+            <h2 class="text-xl sm:text-2xl font-bold text-heading tracking-tight">Transmit a Dispatch</h2>
+            <p class="text-xs sm:text-sm text-secondary mt-1">Submit your message below. All submissions are indexed into the central telemetry registry.</p>
+          </div>
 
           <!-- Success Alert -->
           {% if success %}
@@ -125,7 +169,7 @@
           <form method="POST" action="{% url 'core:contact' %}" class="space-y-5" novalidate>
             {% csrf_token %}
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="contact-field-row">
               <!-- Full Name -->
               <div>
                 <label for="contact-name" class="form-label text-xs">
