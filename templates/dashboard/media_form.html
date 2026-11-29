@@ -1,4 +1,5 @@
 {% extends "dashboard/base_dashboard.html" %}
+{% load static %}
 
 {% block title %}{% if editing %}Edit Media Asset{% else %}Upload Media Asset{% endif %} — Dashboard{% endblock %}
 
@@ -80,8 +81,16 @@
         <label class="form-label">Media File Upload {% if not editing %}*{% endif %}</label>
         <input type="file" name="file"
           class="form-input text-xs file:mr-3 file:py-1 file:px-2 file:rounded file:border file:border-border file:text-xs file:bg-cream file:text-ink">
-        {% if item.file_path %}
-        <p class="text-2xs text-muted mt-1 font-mono">Current file: {{ item.file_path }}</p>
+        {% if item.thumbnail_path or item.file_path %}
+        <div class="mt-2 flex items-center space-x-3 p-2 rounded border border-border bg-card">
+          <div class="w-14 h-14 rounded overflow-hidden shrink-0 bg-cream border border-border">
+            <img src="{% if item.thumbnail_path %}{% static item.thumbnail_path %}{% else %}{% static item.file_path %}{% endif %}" alt="Preview" class="w-full h-full object-cover">
+          </div>
+          <div class="min-w-0 text-2xs font-mono text-muted">
+            <p class="text-ink font-sans font-medium">Current Media Asset Image</p>
+            <p class="truncate">{{ item.thumbnail_path|default:item.file_path }}</p>
+          </div>
+        </div>
         {% endif %}
       </div>
 

@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from django.shortcuts import render, redirect
 from django.http import Http404, HttpResponseRedirect, JsonResponse
 from django.conf import settings
+from django.templatetags.static import static
 from accounts.decorators import admin_required
 from database.repositories.content import (
     ResourceRepository, ArticleRepository, MediaAssetRepository,
@@ -425,6 +426,16 @@ def media_list(request):
     total = MediaAssetRepository.count(query)
     page, skip, total_pages, page_range = _paginate(request, total)
     media = MediaAssetRepository.find_many(query, sort=[('created_at', -1)], skip=skip, limit=PER_PAGE)
+
+    # Format media items with normalized thumbnails for dashboard display
+    for item in media:
+        thumb = item.get('thumbnail_path') or item.get('file_path') or ''
+        if thumb.startswith('http://') or thumb.startswith('https://') or thumb.startswith('/'):
+            item['thumbnail_url'] = thumb
+        elif thumb:
+            item['thumbnail_url'] = static(thumb)
+        else:
+            item['thumbnail_url'] = static('images/hero-panorama.png')
 
     context = {
         'admin_nav': 'media',
