@@ -225,22 +225,24 @@ def profile_view(request):
     except Exception:
         context['bookmark_count'] = 0
 
-    # Real-time visit timestamp and user timestamps
+    # Real-time visit timestamp and user timestamps (server local time with UTC fallback)
     from datetime import datetime, timezone
-    now_dt = datetime.now(timezone.utc)
+    now_utc = datetime.now(timezone.utc)
+    # Use server local time so user sees their actual operational clock time
+    now_dt = datetime.now()
 
     # When the user visits their profile, update their last_active timestamp in the DB
     try:
         user_id = request.current_user.get('_id') if request.current_user else None
         if user_id:
-            UserRepository.update_by_id(user_id, {'last_active': now_dt})
+            UserRepository.update_by_id(user_id, {'last_active': now_utc})
     except Exception:
         pass
 
-    # Current visit day and time (e.g., "Sunday, 12:35 AM" or "Nov. 29, 2026 at 12:35 AM")
+    # Current visit day and time (e.g., "Sunday, 1:21 PM" or "Nov. 29, 2026 at 1:21 PM")
     current_day_str = now_dt.strftime("%A")                    # e.g., "Sunday"
     current_date_str = now_dt.strftime("%b. %d, %Y")            # e.g., "Nov. 29, 2026"
-    current_time_str = now_dt.strftime("%I:%M %p").lstrip('0')  # e.g., "12:35 AM"
+    current_time_str = now_dt.strftime("%I:%M:%S %p").lstrip('0')  # e.g., "1:21:05 PM"
     active_now_str = f"{current_day_str}, {current_date_str} at {current_time_str}"
 
     created_at = user.get('created_at')

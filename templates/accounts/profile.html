@@ -112,7 +112,7 @@
           </div>
           <div class="admin-profile-stat-info">
             <span class="admin-profile-stat-label">Active Session</span>
-            <span class="admin-profile-stat-value admin-profile-stat-value-green">{{ current_day_str }}, {{ current_time_str }}</span>
+            <span class="admin-profile-stat-value admin-profile-stat-value-green" id="profile-live-session-time">{{ current_day_str }}, {{ current_time_str }}</span>
             <span class="admin-profile-stat-sub">Updated on visit</span>
           </div>
         </div>
@@ -251,7 +251,7 @@
                 </svg>
                 <span>Current Visit</span>
               </div>
-              <span class="admin-profile-meta-value">{{ active_now_str }}</span>
+              <span class="admin-profile-meta-value" id="profile-live-meta-time">{{ active_now_str }}</span>
             </li>
 
             <!-- Account Role -->
@@ -402,5 +402,47 @@
       reader.readAsDataURL(file);
     }
   }
+
+  // Live real-time clock updater for client browser timezone
+  function updateProfileLiveClock() {
+    try {
+      var now = new Date();
+      var days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      var months = ['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'Jun.', 'Jul.', 'Aug.', 'Sep.', 'Oct.', 'Nov.', 'Dec.'];
+      
+      var dayName = days[now.getDay()];
+      var monthName = months[now.getMonth()];
+      var dateNum = now.getDate();
+      var year = now.getFullYear();
+      
+      var hours = now.getHours();
+      var minutes = now.getMinutes();
+      var seconds = now.getSeconds();
+      var ampm = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12;
+      hours = hours ? hours : 12; // 0 hour should be 12
+      var minutesStr = minutes < 10 ? '0' + minutes : minutes;
+      var secondsStr = seconds < 10 ? '0' + seconds : seconds;
+      
+      var timeDisplay = hours + ':' + minutesStr + ':' + secondsStr + ' ' + ampm;
+      
+      // Update Active Session card (e.g. "Sunday, 1:21:05 PM")
+      var cardEl = document.getElementById('profile-live-session-time');
+      if (cardEl) {
+        cardEl.textContent = dayName + ', ' + timeDisplay;
+      }
+      
+      // Update Account Metadata row (e.g. "Sunday, Nov. 29, 2026 at 1:21:05 PM")
+      var metaEl = document.getElementById('profile-live-meta-time');
+      if (metaEl) {
+        metaEl.textContent = dayName + ', ' + monthName + ' ' + dateNum + ', ' + year + ' at ' + timeDisplay;
+      }
+    } catch (e) {}
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    updateProfileLiveClock();
+    setInterval(updateProfileLiveClock, 1000);
+  });
 </script>
 {% endblock %}
