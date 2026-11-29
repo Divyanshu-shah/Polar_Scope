@@ -26,9 +26,6 @@ staticfiles/
 node_modules/
 package-lock.json
 
-# Tailwind
-static/css/output.css
-
 # Media uploads
 media/uploads/
 media/avatars/
