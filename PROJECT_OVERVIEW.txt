@@ -1,0 +1,405 @@
+POLAR SCOPE / POLAR SCIENCE PORTAL
+Complete Project Overview
+Generated: 2026-11-29
+
+
+1. PROJECT SUMMARY
+
+Polar Scope (also named Polar Science Portal in the application) is a Django
+web application for exploring polar science topics and presenting research
+resources, outreach articles, news, expedition media, and account/dashboard
+features. Its subject matter covers Arctic and Antarctic research, climate,
+glaciology, polar oceans and wildlife, atmospheric science, and expeditions.
+
+The application uses Django for HTTP routing, request handling, templates,
+middleware, and static-file support. Persistent application records are
+accessed through PyMongo repositories backed by MongoDB; the project does not
+use Django's relational ORM as its content or account store.
+
+The codebase is a server-rendered site with HTML templates, locally stored
+static assets, a small amount of vanilla JavaScript, and Tailwind CSS source.
+It is a content portal and management prototype, not a demonstrated live
+scientific data feed or an integrated research-data API.
+
+
+2. TECHNOLOGY AND RUNTIME
+
+Backend:
+- Python and Django.
+- requirements.txt currently constrains Django to >=4.2 and <5.0.
+- PyMongo connects to MongoDB.
+- bcrypt is used by UserRepository for password hashing and checking.
+- python-decouple reads settings from environment variables and .env files.
+- Gunicorn is the production WSGI server.
+- WhiteNoise serves collected static assets.
+- Pillow is included for image-related support.
+
+Frontend:
+- Django templates under templates/.
+- Tailwind CSS v4 CLI, configured in package.json.
+- Vanilla JavaScript in static/js/main.js.
+- Lucide icons and web fonts are loaded from external CDN/font services by
+  templates/base.html.
+- CSS source is static/src/css/input.css. The expected compiled output is
+  static/css/output.css.
+
+Database:
+- MongoDB URI and database name are configured by MONGO_URI and
+  MONGO_DB_NAME.
+- The default development database name in settings is
+  polar_science_portal.
+- config/settings.py sets DATABASES to an empty dictionary; relational
+  Django persistence is not configured.
+
+Deployment configuration:
+- render.yaml declares a Python web service, installs via build.sh, and starts
+  Gunicorn.
+- Procfile also defines a Gunicorn web command.
+- build.sh installs Python requirements and runs collectstatic.
+
+
+3. PROJECT STRUCTURE
+
+apps/
+  accounts/       Registration, login, logout, profiles, bookmarks, sessions.
+  core/           Homepage, about/contact pages, shared context, error pages.
+  dashboard/      Custom administrator dashboard and content management.
+  media_gallery/  Expedition media listing and detail pages.
+  news/           News listing and detail pages.
+  outreach/       Research topics, topic detail pages, outreach articles.
+  repository/     Scientific-resource listing, details, and bookmarks.
+
+config/
+  settings.py     Django settings, middleware, templates and static paths.
+  urls.py         Root URL routing and development media serving.
+  wsgi.py         WSGI application entry point.
+  asgi.py         ASGI application entry point.
+  views.py        Present in the package; the root error handlers point to
+                  apps.core.views.
+
+database/
+  connection.py                 Shared MongoClient/database access.
+  indexes.py                    MongoDB collection index creation.
+  seed.py                       Main sample-data bootstrap script.
+  seed_arctic.py                Additional Arctic-resource seed helper.
+  repositories/base.py          Generic MongoDB CRUD and search methods.
+  repositories/content.py       Content, bookmark, feedback and audit data.
+  repositories/users.py         MongoDB user lookup and password helpers.
+  repositories/sessions.py      MongoDB-backed session storage.
+
+templates/
+  Shared base page and components plus per-feature templates for accounts,
+  core, dashboard, media, news, outreach, repository, and error pages.
+
+static/
+  css/       Compiled and specialized stylesheets.
+  images/    Site, research-topic, station, dashboard, media and resource art.
+  js/        Shared browser interactions.
+  src/css/   Tailwind input stylesheet.
+  audio/     Sample polar field audio.
+  videos/    Sample expedition/hero video.
+
+staticfiles/
+  Intended destination for collected static assets (STATIC_ROOT). It is
+  generated deployment output, not the primary source asset directory.
+
+docs/
+  PROJECT_EXPLANATION.md, PRESENTATION_GUIDE.md, and VIVA_QUESTIONS.md contain
+  project/presentation material. Some statements in these guides do not match
+  the current implementation; see Section 10.
+
+Other important root files:
+  manage.py, requirements.txt, package.json, package-lock.json,
+  .env.example, .gitignore, build.sh, Procfile, and render.yaml.
+
+
+4. ARCHITECTURE AND DATA FLOW
+
+Typical request flow:
+1. config/urls.py routes a URL to an application URL configuration.
+2. An application view reads request parameters and calls a repository.
+3. Repositories in database/repositories/ use the shared connection module to
+   access MongoDB collections through PyMongo.
+4. The view passes context data to a Django template.
+5. The browser receives rendered HTML and loads static CSS, JavaScript,
+   images, audio, or video.
+
+The main design pattern is the Repository Pattern: application views use
+domain-specific repository methods rather than defining MongoDB collection
+operations inline. BaseRepository provides common operations such as lookup by
+Mongo ObjectId, list/count, insertion, update, deletion, and text search.
+
+MongoClient and the selected database are cached in database/connection.py.
+The CoreConfig.ready() hook attempts to create MongoDB indexes at Django app
+startup; exceptions are suppressed there so an unavailable database does not
+stop startup. database/connection.py also exposes a ping helper.
+
+The apps/*/models.py files are placeholders/comments rather than Django ORM
+model definitions. Domain data is represented by MongoDB documents handled
+through repositories.
+
+
+5. APPLICATION FEATURES
+
+Core:
+- Public homepage with recent resources, articles, news, media and categories.
+- About page (currently login-protected).
+- Public contact form; submissions are stored in the feedback collection.
+- Custom 404 and 500 templates.
+- Shared template context with current user and site name/tagline.
+
+Accounts:
+- Registration with basic username/email/password validation.
+- Login by username or email; logout.
+- User profile with display-name and avatar upload handling.
+- Saved-resource/article bookmark listing.
+- Password hashes are generated with bcrypt by UserRepository.
+- Sessions use a custom middleware and MongoDB sessions collection rather than
+  Django's default database-backed session middleware.
+- Session cookies are named polar_session and are configured HttpOnly,
+  SameSite=Lax, and Secure when DEBUG is false.
+
+Research outreach:
+- Eight topic areas: Arctic Research, Antarctic Research, Climate Science,
+  Glaciology, Polar Oceans, Polar Wildlife, Atmospheric Science, and
+  Scientific Expeditions.
+- Topic landing pages and an Arctic-specific page with curated text,
+  research areas, station/network content and featured resources.
+- The Arctic resource fallback list contains 28 curated examples (7 each
+  categorized as datasets, papers, reports, and field guides).
+- Article detail pages and related-article lookup.
+
+Scientific repository:
+- Published-resource browsing, MongoDB text search, category/type filters,
+  pagination, detail pages, and bookmarking.
+- Repository listing/detail pages currently require sign-in.
+- Resource types used in repository code include research_paper, report,
+  educational, publication and dataset; display logic also recognizes
+  paper, field_guide and protocol.
+
+Media gallery:
+- Browsing and detail views for photo/video/audio-style items, with
+  type/category filtering and pagination.
+- Includes curated fallback media data and local sample image/audio/video
+  assets.
+- Gallery routes currently require sign-in.
+
+News:
+- News listing with type filters, pagination, detail pages, and curated
+  fallback entries.
+- News routes currently require sign-in.
+
+Administrator dashboard:
+- Custom dashboard guarded by the admin_required decorator; this is not the
+  built-in Django admin site.
+- Overview metrics and recent audit/content activity.
+- Create, edit, list and delete workflows for resources, articles, media, and
+  news.
+- Category management, user listing, feedback/inquiry management, audit-log
+  viewing, and expired-session cleanup.
+- Uploaded files are written under MEDIA_ROOT/uploads/YYYY/MM with a generated
+  filename, size limit, and extension allow-list.
+
+Frontend:
+- Shared base template, navigation/footer components, flash UI and error pages.
+- Theme initializer reads localStorage before rendering to reduce dark-mode
+  flash; main.js initializes Lucide icons and dismisses flash messages.
+- Images and sample video/audio are stored in the repository's static tree.
+
+
+6. URL MAP AND ACCESS
+
+Public:
+  /                               Homepage
+  /contact/                       Contact/inquiry form
+  /arctic-research/                Redirect to /explore/arctic-research/
+  /antarctic-research/             Redirect to /explore/antarctic-research/
+  /climate-science/                Redirect to corresponding explore topic
+  /glaciology/                     Redirect to corresponding explore topic
+  /polar-oceans/                   Redirect to corresponding explore topic
+  /polar-wildlife/                 Redirect to corresponding explore topic
+  /atmospheric-science/            Redirect to corresponding explore topic
+  /scientific-expeditions/         Redirect to corresponding explore topic
+
+Login required:
+  /about/
+  /accounts/profile/
+  /accounts/bookmarks/
+  /repository/                     Resource listing
+  /repository/<id>/                Resource details
+  /repository/<id>/bookmark/       Resource bookmark POST
+  /explore/                        Topic index
+  /explore/topics/                 Topic index alias
+  /explore/<slug>/                 Topic detail
+  /explore/articles/<id>/          Outreach article detail
+  /media-archive/                  Media listing
+  /media-archive/<id>/             Media detail
+  /news/                           News listing
+  /news/<id>/                      News detail
+
+Account pages:
+  /accounts/login/
+  /accounts/register/
+  /accounts/logout/
+
+Administrator-only:
+  /dashboard/
+  /dashboard/resources/            Resource management
+  /dashboard/articles/             Article management
+  /dashboard/media/                Media management
+  /dashboard/news/                 News management
+  /dashboard/categories/           Category management
+  /dashboard/users/                User listing
+  /dashboard/feedback/             Contact inquiry management
+  /dashboard/audit/                Audit log
+  /dashboard/settings/             Session cleanup action
+
+In DEBUG mode, config/urls.py serves MEDIA_URL from MEDIA_ROOT. Production
+media serving/storage is not configured there.
+
+
+7. MONGODB COLLECTIONS AND CONTENT
+
+Collections referenced by repositories and index setup:
+- users: usernames, emails, bcrypt password hashes, roles, profile fields.
+- sessions: session keys, user IDs, expiry dates and session data.
+- resources: scientific resources, metadata, publication status and category.
+- articles: outreach article content, author and publication metadata.
+- media_assets: media metadata and file/thumbnail references.
+- news: news type, status, publication and article content.
+- categories: named topics with unique slugs.
+- bookmarks: user/target links and target type.
+- feedback: contact/inquiry submissions and status.
+- audit_log: administrative action records.
+
+Indexes include unique user email/username and category slug indexes,
+session-key uniqueness and expiry/user indexes, text indexes on selected
+content fields, and filtering/sorting indexes for status, type, category,
+publication time and audit activity. Bookmark user/target pairs have a unique
+compound index.
+
+database/seed.py is the primary sample-data loader and contains categories,
+resources, articles, media, news, and demo account creation logic. Its source
+contains fixed demo credentials and prints them during seeding; do not treat
+those accounts as secure, and change/remove seeded credentials before any
+shared or production deployment. This overview intentionally does not repeat
+passwords or secret values.
+
+database/seed_arctic.py is an additional Arctic-specific seeding helper. It
+contains a machine-specific path from another workspace, so inspect and
+correct that path before relying on it in this checkout.
+
+
+8. LOCAL DEVELOPMENT
+
+Prerequisites:
+- Python version compatible with the installed Django dependency.
+- Node.js/npm if rebuilding Tailwind CSS.
+- A reachable MongoDB instance.
+
+Suggested Windows commands from the repository root:
+
+  python -m venv venv
+  venv\Scripts\activate
+  pip install -r requirements.txt
+  copy .env.example .env
+
+Configure .env with a strong DJANGO_SECRET_KEY, appropriate DEBUG and
+DJANGO_ALLOWED_HOSTS values, MONGO_URI, MONGO_DB_NAME, and any upload settings.
+Do not commit .env or publish its values.
+
+Initialize sample data using the command documented in database/seed.py:
+
+  python -m database.seed
+
+The README also shows a direct script invocation; the seed file itself
+documents module invocation. Review the seed's demo-account behavior before
+using it outside a disposable development database.
+
+Build CSS when changing the Tailwind source:
+
+  npm install
+  npm run css:build
+
+Start the application:
+
+  python manage.py check
+  python manage.py runserver
+
+Run the test suite:
+
+  python manage.py test
+
+The existing tests are Django SimpleTestCase view tests. They primarily check
+page responses, access redirects, form behavior, and selected formatting; many
+MongoDB-dependent interactions are mocked rather than verified against a
+running MongoDB server.
+
+
+9. ENVIRONMENT AND DEPLOYMENT SETTINGS
+
+Recognized settings include:
+- DJANGO_SECRET_KEY
+- DJANGO_DEBUG
+- DJANGO_ALLOWED_HOSTS
+- MONGO_URI
+- MONGO_DB_NAME
+- MEDIA_ROOT
+- MAX_UPLOAD_SIZE_MB
+- PORT (referenced by Procfile)
+
+The example environment file is for local development and enables DEBUG.
+Production should use a generated secret, DEBUG=False, restricted allowed
+hosts, private database credentials, and a production MongoDB service.
+
+render.yaml specifies Python 3.11.9, a generated Django secret, DEBUG=False,
+and an externally supplied MONGO_URI. It sets allowed hosts to "*" and uses
+build.sh followed by Gunicorn. Review host restrictions and deployment storage
+before production use.
+
+
+10. VERIFIED GAPS AND DOCUMENTATION MISMATCHES
+
+- README.md describes Django 5 and Python 3.12+, but requirements.txt currently
+  allows Django 4.2.x only (>=4.2,<5.0), and render.yaml pins Python 3.11.9.
+  Use the dependency/deployment files as the actual current configuration.
+- README/docs describe global cross-collection search and a /search route.
+  No such route or global-search view was found in the current URL/view code.
+  A SearchForm exists, but that alone does not implement the feature.
+- Existing project material describes the repository and several other
+  browsing pages as public; the current views apply login_required to
+  repository, outreach, media and news features. The homepage and contact form
+  are public; the About page is protected.
+- Existing material says passwords use Django PBKDF2. The current
+  UserRepository uses bcrypt.
+- Claims of live telemetry should be treated as static/curated presentation
+  content: no external scientific telemetry API integration was found in the
+  inspected implementation.
+- Several pages have fallback sample content when data is missing or MongoDB
+  calls fail. Fallback/sample descriptions, metrics, dates and scientific
+  claims should be checked for provenance and freshness before public use.
+- static/css/output.css and staticfiles/ are ignored by .gitignore; the
+  compiled stylesheet was not tracked in Git. build.sh runs pip install and
+  collectstatic but does not install npm packages or run the Tailwind build.
+  Ensure CSS is built as part of deployment, or the compiled stylesheet may
+  be absent from a clean deployment.
+- MongoDB index creation is attempted on app startup but any exception is
+  suppressed by CoreConfig.ready(); confirm indexes are actually present when
+  deploying or diagnosing database setup.
+- The standard Django migration/admin ecosystem is not configured as the
+  persistence/admin mechanism; this project uses MongoDB repositories and a
+  custom dashboard.
+
+
+11. EXISTING PROJECT DOCUMENTATION
+
+- README.md: Quick start, architecture outline and advertised features.
+- docs/PROJECT_EXPLANATION.md: Architecture and repository-pattern overview.
+- docs/PRESENTATION_GUIDE.md: Suggested project demonstration flow.
+- docs/VIVA_QUESTIONS.md: Prepared technical Q&A.
+
+Treat these as project background/presentation documents, not definitive
+implementation references where they conflict with the current source files.
+
+
+END OF OVERVIEW
