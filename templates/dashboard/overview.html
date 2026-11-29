@@ -171,8 +171,14 @@
             <div class="admin-dataset-row">
               <div class="admin-dataset-left">
                 <div class="admin-dataset-thumb">
+                  {% if r.image %}
+                  <img src="{% static r.image %}" alt="{{ r.title }}">
+                  {% elif r.thumbnail_image %}
+                  <img src="{% static r.thumbnail_image %}" alt="{{ r.title }}">
+                  {% else %}
                   <img src="{% if forloop.counter == 1 %}{% static 'images/dashboard/dataset-1-2x.jpg' %}{% elif forloop.counter == 2 %}{% static 'images/dashboard/dataset-2-2x.jpg' %}{% elif forloop.counter == 3 %}{% static 'images/dashboard/dataset-3-2x.jpg' %}{% elif forloop.counter == 4 %}{% static 'images/dashboard/dataset-4-2x.jpg' %}{% else %}{% static 'images/dashboard/dataset-5-2x.jpg' %}{% endif %}"
                        alt="{{ r.title }}">
+                  {% endif %}
                 </div>
                 <div class="admin-dataset-info">
                   <div class="admin-dataset-title-line">
@@ -397,8 +403,14 @@
             <div class="admin-article-row">
               <div class="admin-article-left">
                 <div class="admin-article-thumb">
+                  {% if a.image %}
+                  <img src="{% static a.image %}" alt="{{ a.title }}">
+                  {% elif a.image_path %}
+                  <img src="{% static a.image_path %}" alt="{{ a.title }}">
+                  {% else %}
                   <img src="{% if forloop.counter == 1 %}{% static 'images/dashboard/article-1-2x.jpg' %}{% elif forloop.counter == 2 %}{% static 'images/dashboard/article-2-2x.jpg' %}{% elif forloop.counter == 3 %}{% static 'images/dashboard/article-3-2x.jpg' %}{% elif forloop.counter == 4 %}{% static 'images/dashboard/article-4-2x.jpg' %}{% else %}{% static 'images/dashboard/article-5-2x.jpg' %}{% endif %}"
                        alt="{{ a.title }}">
+                  {% endif %}
                 </div>
                 <div class="admin-article-info">
                   <a href="{% url 'dashboard:article_edit' a.id %}" class="admin-article-title" title="{{ a.title }}">
