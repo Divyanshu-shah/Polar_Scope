@@ -160,7 +160,7 @@
                 </svg>
                 <span>Change Avatar</span>
               </button>
-              <span class="admin-profile-avatar-hint">JPG, PNG up to 2MB</span>
+              <span class="admin-profile-avatar-hint">JPG, PNG up to 10MB</span>
             </div>
 
             <!-- Form Fields Column -->
@@ -390,8 +390,8 @@
   function handleAvatarSelect(event) {
     var file = event.target.files[0];
     if (file) {
-      if (file.size > 2 * 1024 * 1024) {
-        alert('Please choose an image under 2MB.');
+      if (file.size > 10 * 1024 * 1024) {
+        alert('Please choose an image under 10MB.');
         return;
       }
       var reader = new FileReader();

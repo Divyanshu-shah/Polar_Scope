@@ -169,9 +169,9 @@ def profile_view(request):
         avatar_url = None
 
         if avatar_file:
-            # Validate size (max 2MB)
-            if avatar_file.size > 2 * 1024 * 1024:
-                context['profile_errors']['avatar'] = 'Please choose an image under 2MB.'
+            # Validate size (max 10MB)
+            if avatar_file.size > 10 * 1024 * 1024:
+                context['profile_errors']['avatar'] = 'Please choose an image under 10MB.'
             else:
                 import os, secrets
                 allowed_ext = {'.jpg', '.jpeg', '.png', '.webp'}
