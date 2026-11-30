@@ -567,7 +567,7 @@ def run_seed():
             'title': 'Research Vessel Icebreaker Navigating Heavy Arctic Pack Ice',
             'description': '4K cinematography of an icebreaker cutting continuous channels through 2-meter-thick multi-year floes during winter scientific transects.',
             'media_type': 'video',
-            'file_path': 'videos/hero-drone.mp4',
+            'file_path': 'videos/Icebreaker_navigating_through_pa…_26780717_1080p.mp4',
             'thumbnail_path': 'images/res-icebreaker.jpg',
             'creator': 'MOSAiC Expedition Media Team',
             'credit': 'AWI / Polar Science Portal',

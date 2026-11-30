@@ -71,7 +71,7 @@ FALLBACK_MEDIA = [
         'title': 'Icebreaker Polarstern Transecting Multi-Year Ice in Central Arctic Basin',
         'description': 'High-latitude aerial footage documenting heavy ice-breaking operations through 2-meter multi-year pack ice during the MOSAiC drift experiment.',
         'media_type': 'video',
-        'file_path': 'videos/hero-drone.mp4',
+        'file_path': 'videos/Icebreaker_navigating_through_pa…_26780717_1080p.mp4',
         'thumbnail_path': 'images/media/gen-polarstern-icebreaker.jpg',
         'creator': 'MOSAiC Expedition Media Team',
         'credit': 'PolarScope AI Arctic Expedition Archive / AWI (AI-Generated Thumbnail)',
