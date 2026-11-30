@@ -129,9 +129,13 @@ def contact(request):
                 )
 
                 # Send email notification to Admin Gmail in a background thread
-                # This guarantees that even if SMTP takes time or fails, the user request never hangs or 500s.
+                # Uses Resend HTTPS API (port 443) if RESEND_API_KEY is present, with SMTP as fallback.
+                # Runs asynchronously so the contact submission responds immediately without latency.
                 try:
                     import threading
+                    import json
+                    import urllib.request
+                    import urllib.error
                     from django.core.mail import EmailMessage
                     from django.conf import settings
 
@@ -139,7 +143,8 @@ def contact(request):
                     category_label = dict(FeedbackRepository.CATEGORIES).get(category, category.title())
 
                     email_subject = f"[PolarScope Inquiry] {subject}"
-                    email_body = (
+                    dashboard_url = request.build_absolute_uri('/dashboard/feedback/')
+                    email_body_plain = (
                         f"You received a new inquiry on the Polar Scope portal:\n\n"
                         f"--------------------------------------------------\n"
                         f"Name:         {name}\n"
@@ -151,28 +156,82 @@ def contact(request):
                         f"Message:\n{message}\n\n"
                         f"--------------------------------------------------\n"
                         f"Manage this submission in Admin Control Center:\n"
-                        f"{request.build_absolute_uri('/dashboard/feedback/')}\n"
+                        f"{dashboard_url}\n"
                     )
 
-                    email_msg = EmailMessage(
-                        subject=email_subject,
-                        body=email_body,
-                        from_email=settings.DEFAULT_FROM_EMAIL,
-                        to=[admin_email],
-                        reply_to=[email],
+                    email_body_html = (
+                        f"<div style='font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; line-height: 1.6; color: #1e293b; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px;'>"
+                        f"<h2 style='color: #0369a1; margin-top: 0;'>New Inquiry on Polar Scope</h2>"
+                        f"<table style='width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 14px;'>"
+                        f"<tr><td style='padding: 6px 0; font-weight: bold; width: 120px;'>Name:</td><td>{name}</td></tr>"
+                        f"<tr><td style='padding: 6px 0; font-weight: bold;'>Email:</td><td><a href='mailto:{email}'>{email}</a></td></tr>"
+                        f"<tr><td style='padding: 6px 0; font-weight: bold;'>Organization:</td><td>{organization or 'Not provided'}</td></tr>"
+                        f"<tr><td style='padding: 6px 0; font-weight: bold;'>Category:</td><td>{category_label}</td></tr>"
+                        f"<tr><td style='padding: 6px 0; font-weight: bold;'>Subject:</td><td>{subject}</td></tr>"
+                        f"</table>"
+                        f"<div style='background-color: #f8fafc; border-left: 4px solid #0284c7; padding: 16px; border-radius: 4px; margin-bottom: 24px; font-size: 14px; white-space: pre-wrap;'>"
+                        f"{message}"
+                        f"</div>"
+                        f"<a href='{dashboard_url}' style='display: inline-block; background-color: #0284c7; color: #ffffff; text-decoration: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; font-size: 13px;'>View in Control Center</a>"
+                        f"</div>"
                     )
 
-                    def _send_notification(msg, recipient, user_email):
+                    resend_api_key = getattr(settings, 'RESEND_API_KEY', '').strip()
+
+                    def _dispatch_email():
+                        # Method 1: Resend HTTPS API (Port 443 — fully allowed on Render Free Tier)
+                        if resend_api_key:
+                            try:
+                                from_addr = getattr(settings, 'DEFAULT_FROM_EMAIL', 'Polar Scope <onboarding@resend.dev>')
+                                # If from_addr does not use a verified domain, default to Resend sandbox sender
+                                if '@resend.dev' not in from_addr and not getattr(settings, 'RESEND_CUSTOM_DOMAIN', False):
+                                    from_addr = 'Polar Scope <onboarding@resend.dev>'
+
+                                req_payload = {
+                                    'from': from_addr,
+                                    'to': [admin_email],
+                                    'reply_to': email,
+                                    'subject': email_subject,
+                                    'text': email_body_plain,
+                                    'html': email_body_html,
+                                }
+                                json_payload = json.dumps(req_payload).encode('utf-8')
+                                req = urllib.request.Request(
+                                    'https://api.resend.com/emails',
+                                    data=json_payload,
+                                    headers={
+                                        'Authorization': f'Bearer {resend_api_key}',
+                                        'Content-Type': 'application/json',
+                                        'User-Agent': 'PolarScope-Django/1.0',
+                                    },
+                                    method='POST',
+                                )
+                                with urllib.request.urlopen(req, timeout=10) as resp:
+                                    resp_data = resp.read().decode('utf-8')
+                                    logger.info("Resend HTTPS API successfully delivered inquiry email to %s: %s", admin_email, resp_data)
+                                    return
+                            except urllib.error.HTTPError as http_err:
+                                err_detail = http_err.read().decode('utf-8')
+                                logger.error("Resend HTTP %s Error: %s", http_err.code, err_detail)
+                            except Exception as resend_err:
+                                logger.error("Resend API call error: %s", resend_err)
+
+                        # Method 2: Standard SMTP Fallback
                         try:
-                            # fail_silently=False so that we capture any warning or error in the log
-                            msg.send(fail_silently=False)
-                            logger.info("Successfully dispatched contact notification email to %s for %s", recipient, user_email)
-                        except Exception as m_err:
-                            logger.error("Email delivery to %s failed: %s (%s)", recipient, type(m_err).__name__, m_err)
+                            email_msg = EmailMessage(
+                                subject=email_subject,
+                                body=email_body_plain,
+                                from_email=settings.DEFAULT_FROM_EMAIL,
+                                to=[admin_email],
+                                reply_to=[email],
+                            )
+                            email_msg.send(fail_silently=False)
+                            logger.info("SMTP delivered contact notification to %s for %s", admin_email, email)
+                        except Exception as smtp_err:
+                            logger.error("SMTP delivery to %s failed: %s (%s)", admin_email, type(smtp_err).__name__, smtp_err)
 
                     threading.Thread(
-                        target=_send_notification,
-                        args=(email_msg, admin_email, email),
+                        target=_dispatch_email,
                         daemon=True
                     ).start()
                 except Exception as mail_err:
