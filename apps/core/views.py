@@ -128,8 +128,10 @@ def contact(request):
                     user_id=user_id,
                 )
 
-                # Send email notification to Admin Gmail
+                # Send email notification to Admin Gmail in a background thread
+                # This guarantees that even if SMTP takes time or fails, the user request never hangs or 500s.
                 try:
+                    import threading
                     from django.core.mail import EmailMessage
                     from django.conf import settings
 
@@ -159,10 +161,21 @@ def contact(request):
                         to=[admin_email],
                         reply_to=[email],
                     )
-                    email_msg.send(fail_silently=False)
-                    logger.info("Dispatched contact notification email to %s for %s", admin_email, email)
+
+                    def _send_notification(msg, recipient, user_email):
+                        try:
+                            msg.send(fail_silently=True)
+                            logger.info("Dispatched contact notification email to %s for %s", recipient, user_email)
+                        except Exception as m_err:
+                            logger.warning("Background email delivery attempt warning: %s", m_err)
+
+                    threading.Thread(
+                        target=_send_notification,
+                        args=(email_msg, admin_email, email),
+                        daemon=True
+                    ).start()
                 except Exception as mail_err:
-                    logger.error("Failed to send contact notification email: %s", mail_err)
+                    logger.warning("Unable to spawn background email dispatcher: %s", mail_err)
 
                 context['success'] = True
                 context['form_data'] = {}  # Clear form on successful submission
