@@ -164,10 +164,11 @@ def contact(request):
 
                     def _send_notification(msg, recipient, user_email):
                         try:
-                            msg.send(fail_silently=True)
-                            logger.info("Dispatched contact notification email to %s for %s", recipient, user_email)
+                            # fail_silently=False so that we capture any warning or error in the log
+                            msg.send(fail_silently=False)
+                            logger.info("Successfully dispatched contact notification email to %s for %s", recipient, user_email)
                         except Exception as m_err:
-                            logger.warning("Background email delivery attempt warning: %s", m_err)
+                            logger.error("Email delivery to %s failed: %s (%s)", recipient, type(m_err).__name__, m_err)
 
                     threading.Thread(
                         target=_send_notification,
