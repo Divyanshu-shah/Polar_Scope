@@ -127,6 +127,43 @@ def contact(request):
                     organization=organization,
                     user_id=user_id,
                 )
+
+                # Send email notification to Admin Gmail
+                try:
+                    from django.core.mail import EmailMessage
+                    from django.conf import settings
+
+                    admin_email = getattr(settings, 'ADMIN_EMAIL', 'shahdivyanshu5009@gmail.com')
+                    category_label = dict(FeedbackRepository.CATEGORIES).get(category, category.title())
+
+                    email_subject = f"[PolarScope Inquiry] {subject}"
+                    email_body = (
+                        f"You received a new inquiry on the Polar Scope portal:\n\n"
+                        f"--------------------------------------------------\n"
+                        f"Name:         {name}\n"
+                        f"Email:        {email}\n"
+                        f"Organization: {organization if organization else 'Not provided'}\n"
+                        f"Category:     {category_label}\n"
+                        f"Subject:      {subject}\n"
+                        f"--------------------------------------------------\n\n"
+                        f"Message:\n{message}\n\n"
+                        f"--------------------------------------------------\n"
+                        f"Manage this submission in Admin Control Center:\n"
+                        f"{request.build_absolute_uri('/dashboard/feedback/')}\n"
+                    )
+
+                    email_msg = EmailMessage(
+                        subject=email_subject,
+                        body=email_body,
+                        from_email=settings.DEFAULT_FROM_EMAIL,
+                        to=[admin_email],
+                        reply_to=[email],
+                    )
+                    email_msg.send(fail_silently=False)
+                    logger.info("Dispatched contact notification email to %s for %s", admin_email, email)
+                except Exception as mail_err:
+                    logger.error("Failed to send contact notification email: %s", mail_err)
+
                 context['success'] = True
                 context['form_data'] = {}  # Clear form on successful submission
             except Exception as e:
