@@ -159,3 +159,5 @@ For faculty presentations and viva preparation, refer to the dedicated guides in
 - [docs/PROJECT_EXPLANATION.md](docs/PROJECT_EXPLANATION.md): Deep-dive into architecture, MVT adaptation, and MongoDB repository pattern.
 - [docs/PRESENTATION_GUIDE.md](docs/PRESENTATION_GUIDE.md): 10-minute presentation roadmap and demonstration flow.
 - [docs/VIVA_QUESTIONS.md](docs/VIVA_QUESTIONS.md): 25+ anticipated viva questions with concise answers.
+Made by Divyanshu Shah,Prajjwal Rai and Chanchal Rajput
+
